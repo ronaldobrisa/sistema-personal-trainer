@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Trainer Pro - Treino Inteligente</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#ecfdf5',
+                            500: '#10b981',
+                            600: '#059669',
+                            400: '#34d399',
+                            900: '#064e3b',
+                            accent: '#10b981',
+                            darkBg: '#0f172a',
+                            cardBg: '#1e293b'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .pulse-glow {
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.4);
+        }
+        .timer-glow {
+            box-shadow: 0 0 25px rgba(16, 185, 129, 0.25);
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen pb-24 sm:pb-28">
+
+    <!-- Header Fixado Superior com Cronômetro Global -->
+    <header class="sticky top-0 z-40 bg-slate-900/90 backdrop-blur-md border-b border-slate-800 shadow-lg">
+        <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-400 flex items-center justify-center font-black text-slate-950 shadow-md">
+                    20Y
+                </div>
+                <div>
+                    <h1 class="text-sm font-extrabold tracking-tight text-white leading-tight">PRO PERSONAL</h1>
+                    <p class="text-[10px] text-emerald-400 font-medium">Consultoria & Hipertrofia</p>
+                </div>
+            </div>
+
+            <!-- Cronômetro Geral do Treino -->
+            <div class="flex items-center gap-2 bg-slate-950/80 px-3 py-1.5 rounded-xl border border-slate-800">
+                <i class="fa-solid fa-stopwatch text-emerald-400 text-sm"></i>
+                <span id="global-timer-display" class="font-mono text-base font-bold text-white tracking-wider">00:00:00</span>
+                <div class="flex items-center gap-1 ml-1 border-l border-slate-800 pl-2">
+                    <button id="btn-global-start" onclick="toggleGlobalTimer()" class="w-7 h-7 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-400 flex items-center justify-center transition">
+                        <i id="icon-global-start" class="fa-solid fa-play text-xs"></i>
+                    </button>
+                    <button onclick="resetGlobalTimer()" class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 flex items-center justify-center transition">
+                        <i class="fa-solid fa-rotate-left text-xs"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTAINER -->
+    <main class="max-w-3xl mx-auto px-4 pt-4 space-y-4">
+
+        <!-- Banner de Dica do Personal -->
+        <div id="coach-tip-card" class="bg-gradient-to-r from-emerald-950/80 via-slate-900 to-slate-900 border border-emerald-500/30 rounded-2xl p-4 shadow-xl relative overflow-hidden">
+            <div class="absolute -right-4 -bottom-4 opacity-10 text-emerald-400">
+                <i class="fa-solid fa-dumbbell text-8xl"></i>
+            </div>
+            <div class="flex items-start gap-3 relative z-10">
+                <div class="p-2.5 rounded-xl bg-emerald-500/20 text-emerald-400 shrink-0">
+                    <i class="fa-solid fa-user-ninja text-lg"></i>
+                </div>
+                <div class="space-y-1">
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Dica do Personal (20 Anos de Prática)</span>
+                    </div>
+                    <p id="coach-tip-text" class="text-xs text-slate-300 leading-relaxed">
+                        "Mantenha a cadência controlada na fase excêntrica (descida). O descanso prescrito é crucial para ressíntese de ATP e manutenção da carga!"
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navegação de Treinos (Tabs A - E) -->
+        <div class="space-y-2">
+            <div class="flex justify-between items-center text-xs font-semibold text-slate-400 px-1">
+                <span>SELECIONE SEU TREINO:</span>
+                <span id="workout-progress-text" class="text-emerald-400 font-bold">0% Concluído</span>
+            </div>
+            <div class="grid grid-cols-5 gap-1.5 p-1.5 bg-slate-900/90 rounded-2xl border border-slate-800/80">
+                <button onclick="selectWorkout('A')" id="tab-A" class="workout-tab py-2.5 px-1 rounded-xl text-xs font-bold flex flex-col items-center justify-center gap-1 transition-all">
+                    <span>Treino</span>
+                    <span class="text-base font-black">A</span>
+                </button>
+                <button onclick="selectWorkout('B')" id="tab-B" class="workout-tab py-2.5 px-1 rounded-xl text-xs font-bold flex flex-col items-center justify-center gap-1 transition-all">
+                    <span>Treino</span>
+                    <span class="text-base font-black">B</span>
+                </button>
+                <button onclick="selectWorkout('C')" id="tab-C" class="workout-tab py-2.5 px-1 rounded-xl text-xs font-bold flex flex-col items-center justify-center gap-1 transition-all">
+                    <span>Treino</span>
+                    <span class="text-base font-black">C</span>
+                </button>
+                <button onclick="selectWorkout('D')" id="tab-D" class="workout-tab py-2.5 px-1 rounded-xl text-xs font-bold flex flex-col items-center justify-center gap-1 transition-all">
+                    <span>Treino</span>
+                    <span class="text-base font-black">D</span>
+                </button>
+                <button onclick="selectWorkout('E')" id="tab-E" class="workout-tab py-2.5 px-1 rounded-xl text-xs font-bold flex flex-col items-center justify-center gap-1 transition-all">
+                    <span>Treino</span>
+                    <span class="text-base font-black">E</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Detalhes do Treino Selecionado -->
+        <div class="flex items-center justify-between bg-slate-900/60 p-3.5 rounded-xl border border-slate-800">
+            <div>
+                <h2 id="workout-title" class="text-base font-extrabold text-white flex items-center gap-2">
+                    <!-- Dinâmico -->
+                </h2>
+                <p id="workout-subtitle" class="text-xs text-slate-400 mt-0.5">
+                    <!-- Dinâmico -->
+                </p>
+            </div>
+            <button onclick="resetCurrentWorkout()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-red-500/20 hover:text-red-400 text-slate-400 text-xs font-medium transition flex items-center gap-1.5">
+                <i class="fa-solid fa-arrows-rotate text-[10px]"></i> Reiniciar
+            </button>
+        </div>
+
+        <!-- Lista de Exercícios -->
+        <div id="exercise-list" class="space-y-3">
+            <!-- Renderizado via JavaScript -->
+        </div>
+
+    </main>
+
+    <!-- Widget Flutuante de Timer de Descanso Ativo -->
+    <div id="floating-rest-widget" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md hidden transition-all duration-300">
+        <div class="bg-slate-900/95 backdrop-blur-xl border-2 border-emerald-500 rounded-2xl p-4 shadow-2xl flex items-center justify-between timer-glow">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold text-lg animate-pulse">
+                    <i class="fa-solid fa-hourglass-half"></i>
+                </div>
+                <div>
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400" id="floating-rest-title">DESCANSO EM ANDAMENTO</div>
+                    <div id="floating-rest-time" class="font-mono text-2xl font-extrabold text-white">01:30</div>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <button onclick="addRestTime(15)" class="px-2.5 py-1.5 bg-slate-800 hover:bg-slate-700 rounded-lg text-xs font-bold text-slate-300 transition">+15s</button>
+                <button onclick="stopRestTimer()" class="w-9 h-9 bg-red-500/20 hover:bg-red-500/30 text-red-400 rounded-lg font-bold flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Banco de Dados Completo de Treinos com prescrição de Personal Trainer de 20 Anos
+        // Garantindo 15 MIN DE BIKE + 15 MIN DE ESTEIRA em TODOS os treinos (A, B, C, D, E)
+        const WORKOUTS = {
+            'A': {
+                title: 'TREINO A - Membros Inferiores',
+                subtitle: 'Foco em quadríceps, glúteos e posteriores com alta demanda metabólica.',
+                coachTip: 'Em treinos de perna, o tempo de descanso maior em multiarticulares (90s) evita falha cardiovascular prévia à falha muscular.',
+                exercises: [
+                    { id: 'a_bike', name: 'Bike Ergométrica', type: 'cardio', targetDuration: 900, desc: 'Ativação cardiovascular e lubrificação articular de joelhos e quadril.', tip: '15 minutos fixos. Manter cadência constante (75-85 RPM).' },
+                    { id: 'a_esteira', name: 'Esteira', type: 'cardio', targetDuration: 900, desc: 'Aquecimento sistêmico pré-musculação.', tip: '15 minutos fixos. Caminhada acelerada ou trote leve em inclinação neutra.' },
+                    { id: 'a_smith_afundo', name: 'Smith Afundo Posterior', type: 'strength', rest: 90, sets: 4, desc: 'Exercício multiarticular pesado e unilinear.', tip: '90s de descanso: Permite recuperação de ATP para estabilidade e carga.' },
+                    { id: 'a_quadriceps', name: 'Quadríceps (Leg Press / Agachamento)', type: 'strength', rest: 90, sets: 4, desc: 'Construtor principal de volume muscular dos membros inferiores.', tip: '90s de descanso: Alta exigência do sistema nervoso central.' },
+                    { id: 'a_elev_pelvica', name: 'Elevação Pélvica', type: 'strength', rest: 90, sets: 4, desc: 'Pico de contração e máxima ativação de glúteo máximo.', tip: '90s de descanso: Sustente 1s de pico de contração no topo de cada repetição.' },
+                    { id: 'a_extensora', name: 'Cadeira Extensora', type: 'strength', rest: 60, sets: 3, desc: 'Isolador de quadríceps com foco em reto femoral.', tip: '60s de descanso: Suficiente para isoladores. Controle a fase de descida.' },
+                    { id: 'a_flexora', name: 'Mesa / Cadeira Flexora', type: 'strength', rest: 60, sets: 3, desc: 'Isolamento de isquiotibiais (posteriores de coxa).', tip: '60s de descanso: Evite hiperextender a lombar durante o movimento.' },
+                    { id: 'a_abdutora', name: 'Cadeira Abdutora', type: 'strength', rest: 45, sets: 3, desc: 'Foco em glúteo médio e estabilização de quadril.', tip: '45s de descanso: Mantenha tensão constante sem trancos.' },
+                    { id: 'a_adutora', name: 'Cadeira Adutora', type: 'strength', rest: 45, sets: 3, desc: 'Fortalecimento de adutores da coxa.', tip: '45s de descanso: Amplitude completa sem compensação de tronco.' },
+                    { id: 'a_panturrilha', name: 'Panturrilha (Gêmeos)', type: 'strength', rest: 45, sets: 4, desc: 'Trabalho de sóleo e gastrocnêmio.', tip: '45s de descanso: Músculo resistente a fadiga. Pause 1s na máxima extensão.' }
+                ]
+            },
+            'B': {
+                title: 'TREINO B - Superior A',
+                subtitle: 'Série equilibrada para costas, peito, ombros e braços.',
+                coachTip: 'Trabalhar antagonistas (costas/peito) no mesmo treino otimiza a postura e melhora a circulação.',
+                exercises: [
+                    { id: 'b_bike', name: 'Bike Ergométrica', type: 'cardio', targetDuration: 900, desc: 'Ativação cardiovascular preparatória.', tip: '15 minutos fixos. Elevação gradual da frequência cardíaca.' },
+                    { id: 'b_esteira', name: 'Esteira', type: 'cardio', targetDuration: 900, desc: 'Aquecimento geral e vascularização.', tip: '15 minutos fixos. Incline levemente (1-2%) para proteção articular.' },
+                    { id: 'b_graviton_costas', name: 'Graviton Costas', type: 'strength', rest: 75, sets: 4, desc: 'Trabalho de latíssimo do dorso e romboides.', tip: '75s de descanso: Foco em puxar com os cotovelos, não com as mãos.' },
+                    { id: 'b_supino_maquina', name: 'Supino Reto Peito Máquina', type: 'strength', rest: 90, sets: 4, desc: 'Construtor de peitoral maior com segurança na máquina.', tip: '90s de descanso: Mantenha as escápulas aduzidas e retraídas.' },
+                    { id: 'b_triceps_maquina', name: 'Tríceps Máquina', type: 'strength', rest: 60, sets: 3, desc: 'Isolamento de tríceps.', tip: '60s de descanso: Mantenha cotovelos fixos e alinhados.' },
+                    { id: 'b_elev_lateral', name: 'Elevação Lateral Ombro Polia', type: 'strength', rest: 60, sets: 3, desc: 'Deltoide lateral para largura de ombros.', tip: '60s de descanso: Polia garante tensão contínua em todo o trajeto.' },
+                    { id: 'b_biceps_maquina', name: 'Bíceps Máquina', type: 'strength', rest: 60, sets: 3, desc: 'Isolamento focado na cabeça longa e curta do bíceps.', tip: '60s de descanso: Evite utilizar o ombro para iniciar o movimento.' }
+                ]
+            },
+            'C': {
+                title: 'TREINO C - Superior B',
+                subtitle: 'Ênfase em peitoral superior, dorsal e braços em ângulos variados.',
+                coachTip: 'A porção clavicular do peitoral (superior) responde muito bem a cargas controladas no supino inclinado.',
+                exercises: [
+                    { id: 'c_bike', name: 'Bike Ergométrica', type: 'cardio', targetDuration: 900, desc: 'Aquecimento aeróbico.', tip: '15 minutos fixos. Prepara o sistema circulatório para o treino de força.' },
+                    { id: 'c_esteira', name: 'Esteira', type: 'cardio', targetDuration: 900, desc: 'Cardio de baixa intensidade.', tip: '15 minutos fixos. Ritmo moderado para preservar glicogênio muscular.' },
+                    { id: 'c_supino_inc', name: 'Supino Inclinado Máquina', type: 'strength', rest: 90, sets: 4, desc: 'Peitoral superior e deltoide anterior.', tip: '90s de descanso: Ângulo inclinado exige mais estabilidade de ombro.' },
+                    { id: 'c_puxada_aberta', name: 'Puxada Aberta Costas', type: 'strength', rest: 90, sets: 4, desc: 'Expansão de dorsal (largura de costas).', tip: '90s de descanso: Puxe a barra em direção ao peito superior.' },
+                    { id: 'c_elev_frontal', name: 'Elevação Frontal Ombro Polia', type: 'strength', rest: 60, sets: 3, desc: 'Deltoide anterior isolado.', tip: '60s de descanso: Mantenha o abdômen contraído para evitar rotação de quadril.' },
+                    { id: 'c_triceps_corda', name: 'Tríceps Corda Polia', type: 'strength', rest: 60, sets: 3, desc: 'Cabeça lateral e longa do tríceps.', tip: '60s de descanso: Abra a corda no final do movimento para contração máxima.' },
+                    { id: 'c_martelo_transv', name: 'Martelo Transversal Halter', type: 'strength', rest: 60, sets: 3, desc: 'Foco em braquial e braquiorradial.', tip: '60s de descanso: Excelente para espessura de braço e saúde do cotovelo.' }
+                ]
+            },
+            'D': {
+                title: 'TREINO D - Superior C',
+                subtitle: 'Foco em força de membros superiores e remadas com densidade.',
+                coachTip: 'Remadas unilaterais garantem simetria muscular e previnem compensações na coluna vertebral.',
+                exercises: [
+                    { id: 'd_bike', name: 'Bike Ergométrica', type: 'cardio', targetDuration: 900, desc: 'Ativação aeróbica de início.', tip: '15 minutos fixos. Manutenção de ritmo cardíaco base.' },
+                    { id: 'd_esteira', name: 'Esteira', type: 'cardio', targetDuration: 900, desc: 'Mobilidade articular e aquecimento.', tip: '15 minutos fixos. Solte os braços no ritmo natural da passada.' },
+                    { id: 'd_flexao_graviton', name: 'Flexão Graviton Tríceps', type: 'strength', rest: 75, sets: 4, desc: 'Mergulho assistido para tríceps e peitoral inferior.', tip: '75s de descanso: Mantenha o tronco levemente inclinado à frente.' },
+                    { id: 'd_remada_alta', name: 'Remada Alta Costas/Trapézio', type: 'strength', rest: 75, sets: 4, desc: 'Desenvolvimento de trapézio e deltoide médio.', tip: '75s de descanso: Eleve os cotovelos acima da linha das mãos.' },
+                    { id: 'd_voador_peito', name: 'Voador / Peck Deck Peito', type: 'strength', rest: 60, sets: 3, desc: 'Isolamento de peitoral com pico de contração no centro.', tip: '60s de descanso: Mantenha leve arco nos cotovelos sem dobrá-los excessivamente.' },
+                    { id: 'd_puxada_unilateral', name: 'Puxada Unilateral Polia', type: 'strength', rest: 75, sets: 3, desc: 'Correção de assimetrias na dorsal.', tip: '75s de descanso: Foque em trazer o cotovelo ao lado da cintura.' },
+                    { id: 'd_banco_inc_biceps', name: 'Banco Inclinado Bíceps Halter', type: 'strength', rest: 60, sets: 3, desc: 'Alongamento máximo da cabeça longa do bíceps.', tip: '60s de descanso: Deixe os braços estenderem quase completamente embaixo.' }
+                ]
+            },
+            'E': {
+                title: 'TREINO E - Superior D',
+                subtitle: 'Treino focando em ombros, espessura de costas e braços.',
+                coachTip: 'O desenvolvimento de ombro requer estabilização central firme. Nunca negligencie a respiração durante o esforço.',
+                exercises: [
+                    { id: 'e_bike', name: 'Bike Ergométrica', type: 'cardio', targetDuration: 900, desc: 'Aquecimento cardiovascular inicial.', tip: '15 minutos fixos. Giro fluido e sem trancos.' },
+                    { id: 'e_esteira', name: 'Esteira', type: 'cardio', targetDuration: 900, desc: 'Ativação metabólica.', tip: '15 minutos fixos. Aqueça sem chegar à fadiga antes da musculação.' },
+                    { id: 'e_desenv_halter', name: 'Desenvolvimento Halter Ombro', type: 'strength', rest: 90, sets: 4, desc: 'Construção global de volume nos ombros.', tip: '90s de descanso: Mantenha as palmas levemente voltadas para dentro no início.' },
+                    { id: 'e_remada_baixa', name: 'Remada Baixa Costas (Triângulo/Barra)', type: 'strength', rest: 75, sets: 4, desc: 'Espessura de miolo de costas e latíssimo.', tip: '75s de descanso: Estufe o peito ao puxar e evite balançar o quadril.' },
+                    { id: 'e_crucifixo_polia', name: 'Crucifixo Polia Peito (Crossover)', type: 'strength', rest: 60, sets: 3, desc: 'Isolamento e tensão contínua em peitoral.', tip: '60s de descanso: Cruze levemente as mãos à frente para maior contração.' },
+                    { id: 'e_triceps_cabeca', name: 'Tríceps Polia sobre a Cabeça', type: 'strength', rest: 60, sets: 3, desc: 'Ênfase total na cabeça longa do tríceps.', tip: '60s de descanso: Mantenha cotovelos fechados próximos à cabeça.' },
+                    { id: 'e_rosca_biceps', name: 'Rosca Bíceps (Direta ou Polia)', type: 'strength', rest: 60, sets: 3, desc: 'Exercício clássico para pico de bíceps.', tip: '60s de descanso: Mantenha cotovelos colados ao tronco sem balançar o corpo.' }
+                ]
+            }
+        };
+
+        let currentWorkoutKey = 'A';
+        let globalSeconds = 0;
+        let globalTimerInterval = null;
+        let globalTimerRunning = false;
+
+        let activeRestInterval = null;
+        let activeRestTimeLeft = 0;
+        let activeRestExerciseId = null;
+
+        let cardioIntervals = {};
+
+        // Armazenamento local dos dados de séries e execuções
+        let userData = JSON.parse(localStorage.getItem('pro_trainer_data') || '{}');
+
+        function playBeepSound() {
+            try {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContext) return;
+                const ctx = new AudioContext();
+                
+                const times = [0, 0.2, 0.4];
+                times.forEach((t, index) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    
+                    osc.type = index === 2 ? 'sine' : 'square';
+                    osc.frequency.value = index === 2 ? 880 : 587.33;
+                    
+                    gain.gain.setValueAtTime(0.3, ctx.currentTime + t);
+                    gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + t + 0.15);
+                    
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    
+                    osc.start(ctx.currentTime + t);
+                    osc.stop(ctx.currentTime + t + 0.15);
+                });
+            } catch (e) {
+                console.log('Audio error:', e);
+            }
+        }
+
+        function toggleGlobalTimer() {
+            const btnIcon = document.getElementById('icon-global-start');
+            const btn = document.getElementById('btn-global-start');
+            
+            if (globalTimerRunning) {
+                clearInterval(globalTimerInterval);
+                globalTimerRunning = false;
+                btnIcon.className = 'fa-solid fa-play text-xs';
+                btn.classList.remove('bg-amber-500/20', 'text-amber-400');
+                btn.classList.add('bg-emerald-500/20', 'text-emerald-400');
+            } else {
+                globalTimerRunning = true;
+                btnIcon.className = 'fa-solid fa-pause text-xs';
+                btn.classList.remove('bg-emerald-500/20', 'text-emerald-400');
+                btn.classList.add('bg-amber-500/20', 'text-amber-400');
+                
+                globalTimerInterval = setInterval(() => {
+                    globalSeconds++;
+                    updateGlobalDisplay();
+                }, 1000);
+            }
+        }
+
+        function resetGlobalTimer() {
+            clearInterval(globalTimerInterval);
+            globalTimerRunning = false;
+            globalSeconds = 0;
+            updateGlobalDisplay();
+            const btnIcon = document.getElementById('icon-global-start');
+            const btn = document.getElementById('btn-global-start');
+            btnIcon.className = 'fa-solid fa-play text-xs';
+            btn.classList.remove('bg-amber-500/20', 'text-amber-400');
+            btn.classList.add('bg-emerald-500/20', 'text-emerald-400');
+        }
+
+        function updateGlobalDisplay() {
+            const hrs = String(Math.floor(globalSeconds / 3600)).padStart(2, '0');
+            const mins = String(Math.floor((globalSeconds % 3600) / 60)).padStart(2, '0');
+            const secs = String(globalSeconds % 60).padStart(2, '0');
+            document.getElementById('global-timer-display').innerText = `${hrs}:${mins}:${secs}`;
+        }
+
+        function startRestTimer(seconds, exerciseName, exerciseId) {
+            if (!globalTimerRunning) {
+                toggleGlobalTimer();
+            }
+
+            clearInterval(activeRestInterval);
+            activeRestTimeLeft = seconds;
+            activeRestExerciseId = exerciseId;
+
+            const widget = document.getElementById('floating-rest-widget');
+            const titleEl = document.getElementById('floating-rest-title');
+            titleEl.innerText = `DESCANSO: ${exerciseName.substring(0, 25)}`;
+            widget.classList.remove('hidden');
+
+            updateRestDisplay();
+
+            activeRestInterval = setInterval(() => {
+                activeRestTimeLeft--;
+                updateRestDisplay();
+
+                if (activeRestTimeLeft <= 0) {
+                    clearInterval(activeRestInterval);
+                    playBeepSound();
+                    
+                    const card = document.getElementById(`card-${exerciseId}`);
+                    if (card) {
+                        card.classList.add('ring-2', 'ring-emerald-400');
+                        setTimeout(() => card.classList.remove('ring-2', 'ring-emerald-400'), 3000);
+                    }
+
+                    setTimeout(() => {
+                        stopRestTimer();
+                    }, 1200);
+                }
+            }, 1000);
+        }
+
+        function updateRestDisplay() {
+            const mins = String(Math.floor(activeRestTimeLeft / 60)).padStart(2, '0');
+            const secs = String(activeRestTimeLeft % 60).padStart(2, '0');
+            document.getElementById('floating-rest-time').innerText = `${mins}:${secs}`;
+        }
+
+        function addRestTime(secs) {
+            activeRestTimeLeft += secs;
+            updateRestDisplay();
+        }
+
+        function stopRestTimer() {
+            clearInterval(activeRestInterval);
+            document.getElementById('floating-rest-widget').classList.add('hidden');
+        }
+
+        function startCardioCountdown(exerciseId, totalSeconds) {
+            if (cardioIntervals[exerciseId]) {
+                clearInterval(cardioIntervals[exerciseId]);
+            }
+
+            let remaining = totalSeconds;
+            const display = document.getElementById(`cardio-display-${exerciseId}`);
+            const btn = document.getElementById(`btn-cardio-${exerciseId}`);
+
+            if (!globalTimerRunning) toggleGlobalTimer();
+
+            if (btn) {
+                btn.disabled = true;
+                btn.classList.add('opacity-50');
+                btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin text-[10px]"></i> Em Andamento...`;
+            }
+
+            cardioIntervals[exerciseId] = setInterval(() => {
+                remaining--;
+                const mins = String(Math.floor(remaining / 60)).padStart(2, '0');
+                const secs = String(remaining % 60).padStart(2, '0');
+                if (display) display.innerText = `${mins}:${secs}`;
+
+                if (remaining <= 0) {
+                    clearInterval(cardioIntervals[exerciseId]);
+                    playBeepSound();
+                    if (display) display.innerText = 'CONCLUÍDO!';
+                    if (btn) {
+                        btn.disabled = false;
+                        btn.classList.remove('opacity-50');
+                        btn.innerHTML = `<i class="fa-solid fa-rotate-right text-[10px]"></i> Reiniciar 15 min`;
+                    }
+                    toggleSetCheck(exerciseId, 'cardio');
+                }
+            }, 1000);
+        }
+
+        function saveUserData() {
+            localStorage.setItem('pro_trainer_data', JSON.stringify(userData));
+            updateWorkoutProgress();
+        }
+
+        function toggleSetCheck(exerciseId, setIndex) {
+            const key = `${currentWorkoutKey}_${exerciseId}_set_${setIndex}`;
+            userData[key] = !userData[key];
+            saveUserData();
+            renderExercises();
+        }
+
+        function updateInputData(exerciseId, setIndex, field, value) {
+            const key = `${currentWorkoutKey}_${exerciseId}_set_${setIndex}_${field}`;
+            userData[key] = value;
+            saveUserData();
+        }
+
+        function updateWorkoutProgress() {
+            const currentWorkout = WORKOUTS[currentWorkoutKey];
+            let totalItems = 0;
+            let checkedItems = 0;
+
+            currentWorkout.exercises.forEach(ex => {
+                if (ex.type === 'cardio') {
+                    totalItems++;
+                    if (userData[`${currentWorkoutKey}_${ex.id}_set_cardio`]) checkedItems++;
+                } else {
+                    for (let i = 0; i < ex.sets; i++) {
+                        totalItems++;
+                        if (userData[`${currentWorkoutKey}_${ex.id}_set_${i}`]) checkedItems++;
+                    }
+                }
+            });
+
+            const percent = totalItems > 0 ? Math.round((checkedItems / totalItems) * 100) : 0;
+            document.getElementById('workout-progress-text').innerText = `${percent}% Concluído`;
+        }
+
+        function selectWorkout(key) {
+            currentWorkoutKey = key;
+
+            // Atualiza tabs
+            document.querySelectorAll('.workout-tab').forEach(tab => {
+                tab.classList.remove('bg-emerald-500', 'text-slate-950', 'shadow-lg', 'pulse-glow');
+                tab.classList.add('bg-slate-800/50', 'text-slate-400', 'hover:bg-slate-800');
+            });
+
+            const activeTab = document.getElementById(`tab-${key}`);
+            if (activeTab) {
+                activeTab.classList.remove('bg-slate-800/50', 'text-slate-400', 'hover:bg-slate-800');
+                activeTab.classList.add('bg-emerald-500', 'text-slate-950', 'shadow-lg', 'pulse-glow');
+            }
+
+            // Atualiza cabeçalho do treino
+            const data = WORKOUTS[key];
+            document.getElementById('workout-title').innerHTML = `<i class="fa-solid fa-dumbbell text-emerald-400"></i> ${data.title}`;
+            document.getElementById('workout-subtitle').innerText = data.subtitle;
+            document.getElementById('coach-tip-text').innerText = `"${data.coachTip}"`;
+
+            renderExercises();
+            updateWorkoutProgress();
+        }
+
+        function renderExercises() {
+            const container = document.getElementById('exercise-list');
+            const data = WORKOUTS[currentWorkoutKey];
+            container.innerHTML = '';
+
+            data.exercises.forEach((ex) => {
+                const card = document.createElement('div');
+                card.id = `card-${ex.id}`;
+                card.className = 'bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-md transition-all duration-200 hover:border-slate-700';
+
+                if (ex.type === 'cardio') {
+                    const isChecked = userData[`${currentWorkoutKey}_${ex.id}_set_cardio`] || false;
+                    card.innerHTML = `
+                        <div class="flex items-start justify-between gap-3">
+                            <div class="space-y-1 flex-1">
+                                <div class="flex items-center gap-2">
+                                    <span class="px-2 py-0.5 rounded-md bg-teal-500/20 text-teal-300 text-[10px] font-bold tracking-wide uppercase">Cardio 15 min</span>
+                                    <h3 class="font-bold text-white text-sm sm:text-base">${ex.name}</h3>
+                                </div>
+                                <p class="text-xs text-slate-400 leading-relaxed">${ex.desc}</p>
+                            </div>
+                            <button onclick="toggleSetCheck('${ex.id}', 'cardio')" class="w-8 h-8 rounded-xl border ${isChecked ? 'bg-emerald-500 border-emerald-400 text-slate-950' : 'border-slate-700 text-slate-600 hover:border-slate-500'} flex items-center justify-center shrink-0 transition">
+                                <i class="fa-solid fa-check text-sm font-black"></i>
+                            </button>
+                        </div>
+
+                        <!-- Card de Ação Cardio 15 min -->
+                        <div class="mt-3 pt-3 border-t border-slate-800/80 flex items-center justify-between bg-slate-950/40 p-3 rounded-xl">
+                            <div class="flex items-center gap-2">
+                                <i class="fa-solid fa-stopwatch text-teal-400 text-base"></i>
+                                <span id="cardio-display-${ex.id}" class="font-mono text-lg font-bold text-white">15:00</span>
+                            </div>
+                            <button id="btn-cardio-${ex.id}" onclick="startCardioCountdown('${ex.id}', ${ex.targetDuration})" class="px-3 py-1.5 rounded-lg bg-teal-500/20 hover:bg-teal-500/30 text-teal-300 font-bold text-xs flex items-center gap-1.5 transition">
+                                <i class="fa-solid fa-play text-[10px]"></i> Iniciar 15 min
+                            </button>
+                        </div>
+
+                        <div class="mt-2 text-[11px] text-emerald-400/90 italic flex items-center gap-1.5">
+                            <i class="fa-solid fa-lightbulb"></i>
+                            <span>Dica do Personal: ${ex.tip}</span>
+                        </div>
+                    `;
+                } else {
+                    // Exercício de Musculação
+                    let setsHTML = '';
+                    for (let s = 0; s < ex.sets; s++) {
+                        const isSetChecked = userData[`${currentWorkoutKey}_${ex.id}_set_${s}`] || false;
+                        const weightVal = userData[`${currentWorkoutKey}_${ex.id}_set_${s}_weight`] || '';
+                        const repsVal = userData[`${currentWorkoutKey}_${ex.id}_set_${s}_reps`] || '';
+
+                        setsHTML += `
+                            <div class="flex items-center justify-between gap-2 bg-slate-950/50 p-2 rounded-xl border border-slate-800/60">
+                                <span class="text-xs font-extrabold text-slate-400 w-12">SÉRIE ${s + 1}</span>
+                                <div class="flex items-center gap-2 flex-1 max-w-[200px]">
+                                    <div class="flex items-center gap-1 bg-slate-900 px-2 py-1 rounded-lg border border-slate-800 w-1/2">
+                                        <input type="number" placeholder="0" value="${weightVal}" onchange="updateInputData('${ex.id}', ${s}, 'weight', this.value)" class="w-full bg-transparent text-xs text-center font-bold text-white focus:outline-none">
+                                        <span class="text-[10px] font-bold text-slate-500">kg</span>
+                                    </div>
+                                    <div class="flex items-center gap-1 bg-slate-900 px-2 py-1 rounded-lg border border-slate-800 w-1/2">
+                                        <input type="number" placeholder="10" value="${repsVal}" onchange="updateInputData('${ex.id}', ${s}, 'reps', this.value)" class="w-full bg-transparent text-xs text-center font-bold text-white focus:outline-none">
+                                        <span class="text-[10px] font-bold text-slate-500">reps</span>
+                                    </div>
+                                </div>
+                                <button onclick="toggleSetCheck('${ex.id}', ${s})" class="w-7 h-7 rounded-lg border ${isSetChecked ? 'bg-emerald-500 border-emerald-400 text-slate-950' : 'border-slate-700 text-slate-600 hover:border-slate-500'} flex items-center justify-center transition">
+                                    <i class="fa-solid fa-check text-xs"></i>
+                                </button>
+                            </div>
+                        `;
+                    }
+
+                    card.innerHTML = `
+                        <div class="space-y-2">
+                            <div class="flex items-start justify-between gap-2">
+                                <div>
+                                    <div class="flex items-center gap-2">
+                                        <span class="px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-400 text-[10px] font-bold tracking-wide uppercase">${ex.sets} Séries</span>
+                                        <h3 class="font-bold text-white text-sm sm:text-base">${ex.name}</h3>
+                                    </div>
+                                    <p class="text-xs text-slate-400 mt-1 leading-relaxed">${ex.desc}</p>
+                                </div>
+                                <button onclick="startRestTimer(${ex.rest}, '${ex.name}', '${ex.id}')" class="shrink-0 px-3 py-2 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 font-bold text-xs flex items-center gap-1.5 transition pulse-glow">
+                                    <i class="fa-solid fa-hourglass-start text-xs"></i>
+                                    <span>Descanso ${ex.rest}s</span>
+                                </button>
+                            </div>
+
+                            <!-- Grade de Séries -->
+                            <div class="space-y-1.5 mt-3">
+                                ${setsHTML}
+                            </div>
+
+                            <div class="mt-2.5 pt-2 border-t border-slate-800/60 text-[11px] text-emerald-400/90 italic flex items-center gap-1.5">
+                                <i class="fa-solid fa-user-check text-xs"></i>
+                                <span>Dica Técnica: ${ex.tip}</span>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                container.appendChild(card);
+            });
+        }
+
+        function resetCurrentWorkout() {
+            if (confirm('Deseja desmarcar todas as séries registradas deste treino?')) {
+                const data = WORKOUTS[currentWorkoutKey];
+                data.exercises.forEach(ex => {
+                    if (ex.type === 'cardio') {
+                        delete userData[`${currentWorkoutKey}_${ex.id}_set_cardio`];
+                    } else {
+                        for (let i = 0; i < ex.sets; i++) {
+                            delete userData[`${currentWorkoutKey}_${ex.id}_set_${i}`];
+                        }
+                    }
+                });
+                saveUserData();
+                renderExercises();
+            }
+        }
+
+        window.onload = function() {
+            selectWorkout('A');
+        };
+    </script>
+</body>
+</html>
