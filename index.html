@@ -337,6 +337,7 @@
         const LS_USERDATA = 'pro_trainer_data_v2';
         const LS_REST     = 'pro_trainer_rest_v2';
         const LS_GLOBAL   = 'pro_trainer_global_v2';
+        const LS_HISTORY  = 'pro_trainer_history_v2';
 
         function loadWorkouts() {
             try {
@@ -356,6 +357,25 @@
         let userData = {};
         try { userData = JSON.parse(localStorage.getItem(LS_USERDATA) || '{}'); } catch (e) { userData = {}; }
         function saveUserData() { localStorage.setItem(LS_USERDATA, JSON.stringify(userData)); updateWorkoutProgress(); }
+
+        // Histórico enxuto: guarda a carga/reps da última sessão por exercício, para bater na próxima.
+        let history = {};
+        try { history = JSON.parse(localStorage.getItem(LS_HISTORY) || '{}'); } catch (e) { history = {}; }
+        function saveHistory() { localStorage.setItem(LS_HISTORY, JSON.stringify(history)); }
+        function histKey(blockId, s, mi) { return `${currentWorkoutKey}__${blockId}__m${mi}__s${s}`; }
+        function captureHistory(blockId, s) {
+            const w = getWorkout(currentWorkoutKey);
+            const b = w && w.blocks.find(x => x.id === blockId);
+            if (!b || !b.moves) return;
+            b.moves.forEach((mv, mi) => {
+                const wv = userData[moveKey(blockId, s, mi, 'w')];
+                const rv = userData[moveKey(blockId, s, mi, 'r')];
+                if ((wv !== undefined && wv !== '') || (rv !== undefined && rv !== '')) {
+                    history[histKey(blockId, s, mi)] = { w: wv || '', r: rv || '' };
+                }
+            });
+            saveHistory();
+        }
 
         function getWorkout(key) { return workouts.find(w => w.key === key); }
 
@@ -566,7 +586,9 @@
 
         function toggleSetCheck(blockId, s) {
             const k = setKey(blockId, s);
+            const turningOn = !userData[k];
             userData[k] = !userData[k];
+            if (turningOn) captureHistory(blockId, s);
             saveUserData();
             renderExercises();
         }
@@ -684,10 +706,15 @@
                             const wVal = userData[moveKey(b.id, s, mi, 'w')] || '';
                             const rVal = userData[moveKey(b.id, s, mi, 'r')] || '';
                             const letter = isBiset ? `<span class="w-4 shrink-0 text-center text-[10px] font-black text-emerald-400">${String.fromCharCode(65 + mi)}</span>` : '';
+                            const h = history[histKey(b.id, s, mi)];
+                            const histBadge = (h && (h.w || h.r)) ? `<span class="text-[9px] text-amber-400/80 font-semibold whitespace-nowrap" title="Sessão anterior"><i class="fa-solid fa-rotate-left"></i> ${h.w || '–'}kg×${h.r || '–'}</span>` : '';
                             movesHTML += `
                                 <div class="flex items-center gap-2">
                                     ${letter}
-                                    <span class="text-[11px] text-slate-400 flex-1 truncate">${mv.name}</span>
+                                    <div class="flex-1 min-w-0">
+                                        <span class="text-[11px] text-slate-400 truncate block">${mv.name}</span>
+                                        ${histBadge}
+                                    </div>
                                     <div class="flex items-center gap-1 bg-slate-900 px-2 py-1 rounded-lg border border-slate-800">
                                         <input type="number" inputmode="decimal" placeholder="0" value="${esc(wVal)}" onchange="updateInputData('${b.id}', ${s}, ${mi}, 'w', this.value)" class="w-10 bg-transparent text-xs text-center font-bold text-white focus:outline-none">
                                         <span class="text-[10px] font-bold text-slate-500">kg</span>
