@@ -13,12 +13,12 @@
                 extend: {
                     colors: {
                         brand: {
-                            50: '#ecfdf5',
-                            500: '#10b981',
-                            600: '#059669',
-                            400: '#34d399',
-                            900: '#064e3b',
-                            accent: '#10b981',
+                            50: '#eff6ff',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            400: '#60a5fa',
+                            900: '#172554',
+                            accent: '#1d4ed8',
                             darkBg: '#0f172a',
                             cardBg: '#1e293b'
                         }
@@ -37,8 +37,8 @@
             user-select: none;
             -webkit-tap-highlight-color: transparent;
         }
-        .pulse-glow { box-shadow: 0 0 15px rgba(16, 185, 129, 0.4); }
-        .timer-glow { box-shadow: 0 0 25px rgba(16, 185, 129, 0.25); }
+        .pulse-glow { box-shadow: 0 0 15px rgba(37, 99, 235, 0.45); }
+        .timer-glow { box-shadow: 0 0 25px rgba(37, 99, 235, 0.3); }
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: #0f172a; }
         ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
@@ -51,21 +51,21 @@
     <header class="sticky top-0 z-40 bg-slate-900/90 backdrop-blur-md border-b border-slate-800 shadow-lg">
         <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between">
             <div class="flex items-center gap-2">
-                <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-400 flex items-center justify-center font-black text-slate-950 shadow-md">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-blue-950 to-blue-600 flex items-center justify-center font-black text-white shadow-md">
                     20Y
                 </div>
                 <div>
                     <h1 class="text-sm font-extrabold tracking-tight text-white leading-tight">PRO PERSONAL</h1>
-                    <p class="text-[10px] text-emerald-400 font-medium">Bi-set & Hipertrofia</p>
+                    <p class="text-[10px] text-blue-400 font-medium">Hipertrofia & Cardio</p>
                 </div>
             </div>
 
             <!-- Cronômetro Geral do Treino -->
             <div class="flex items-center gap-2 bg-slate-950/80 px-3 py-1.5 rounded-xl border border-slate-800">
-                <i class="fa-solid fa-stopwatch text-emerald-400 text-sm"></i>
+                <i class="fa-solid fa-stopwatch text-blue-400 text-sm"></i>
                 <span id="global-timer-display" class="font-mono text-base font-bold text-white tracking-wider">00:00:00</span>
                 <div class="flex items-center gap-1 ml-1 border-l border-slate-800 pl-2">
-                    <button id="btn-global-start" onclick="toggleGlobalTimer()" class="w-7 h-7 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-400 flex items-center justify-center transition">
+                    <button id="btn-global-start" onclick="toggleGlobalTimer()" class="w-7 h-7 rounded-lg bg-blue-500/20 hover:bg-blue-500/30 text-blue-400 flex items-center justify-center transition">
                         <i id="icon-global-start" class="fa-solid fa-play text-xs"></i>
                     </button>
                     <button onclick="resetGlobalTimer()" class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 flex items-center justify-center transition">
@@ -80,17 +80,17 @@
     <main class="max-w-3xl mx-auto px-4 pt-4 space-y-4">
 
         <!-- Banner de Dica do Personal -->
-        <div id="coach-tip-card" class="bg-gradient-to-r from-emerald-950/80 via-slate-900 to-slate-900 border border-emerald-500/30 rounded-2xl p-4 shadow-xl relative overflow-hidden">
-            <div class="absolute -right-4 -bottom-4 opacity-10 text-emerald-400">
+        <div id="coach-tip-card" class="bg-gradient-to-r from-blue-950 via-slate-900 to-slate-900 border border-blue-500/30 rounded-2xl p-4 shadow-xl relative overflow-hidden">
+            <div class="absolute -right-4 -bottom-4 opacity-10 text-blue-400">
                 <i class="fa-solid fa-dumbbell text-8xl"></i>
             </div>
             <div class="flex items-start gap-3 relative z-10">
-                <div class="p-2.5 rounded-xl bg-emerald-500/20 text-emerald-400 shrink-0">
+                <div class="p-2.5 rounded-xl bg-blue-500/20 text-blue-400 shrink-0">
                     <i class="fa-solid fa-user-ninja text-lg"></i>
                 </div>
                 <div class="space-y-1">
                     <div class="flex items-center gap-2">
-                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Dica do Personal (20 Anos de Prática)</span>
+                        <span class="text-xs font-bold uppercase tracking-wider text-blue-400">Dica do Personal (20 Anos de Prática)</span>
                     </div>
                     <p id="coach-tip-text" class="text-xs text-slate-300 leading-relaxed"></p>
                 </div>
@@ -100,8 +100,8 @@
         <!-- Navegação de Treinos (por região) -->
         <div class="space-y-2">
             <div class="flex justify-between items-center text-xs font-semibold text-slate-400 px-1">
-                <span>SELECIONE O DIA / REGIÃO:</span>
-                <span id="workout-progress-text" class="text-emerald-400 font-bold">0% Concluído</span>
+                <span>SELECIONE O DIA / GRUPO:</span>
+                <span id="workout-progress-text" class="text-blue-400 font-bold">0% Concluído</span>
             </div>
             <div id="workout-tabs" class="grid gap-1.5 p-1.5 bg-slate-900/90 rounded-2xl border border-slate-800/80">
                 <!-- Abas geradas via JavaScript -->
@@ -115,7 +115,7 @@
                 <p id="workout-subtitle" class="text-xs text-slate-400 mt-0.5"></p>
             </div>
             <div class="flex items-center gap-2 shrink-0">
-                <button onclick="openEditor()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-emerald-500/20 hover:text-emerald-400 text-slate-400 text-xs font-medium transition flex items-center gap-1.5">
+                <button onclick="openEditor()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-blue-500/20 hover:text-blue-400 text-slate-400 text-xs font-medium transition flex items-center gap-1.5">
                     <i class="fa-solid fa-pen-to-square text-[10px]"></i> Editar
                 </button>
                 <button onclick="resetCurrentWorkout()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-red-500/20 hover:text-red-400 text-slate-400 text-xs font-medium transition flex items-center gap-1.5">
@@ -131,9 +131,9 @@
 
     <!-- Widget Flutuante de Timer de Descanso Ativo -->
     <div id="floating-rest-widget" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md hidden transition-all duration-300">
-        <div class="bg-slate-900/95 backdrop-blur-xl border-2 border-emerald-500 rounded-2xl p-4 shadow-2xl flex items-center justify-between timer-glow">
+        <div class="bg-slate-900/95 backdrop-blur-xl border-2 border-blue-500 rounded-2xl p-4 shadow-2xl flex items-center justify-between timer-glow">
             <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold text-lg animate-pulse">
+                <div class="w-10 h-10 rounded-xl bg-blue-500/20 text-blue-400 flex items-center justify-center font-bold text-lg animate-pulse">
                     <i class="fa-solid fa-hourglass-half"></i>
                 </div>
                 <div>
@@ -157,7 +157,7 @@
             <!-- Header do editor -->
             <div class="flex items-center justify-between px-4 py-3 border-b border-slate-800 shrink-0">
                 <div class="flex items-center gap-2">
-                    <i class="fa-solid fa-pen-ruler text-emerald-400"></i>
+                    <i class="fa-solid fa-pen-ruler text-blue-400"></i>
                     <h3 class="font-extrabold text-white text-sm">Editor de Treinos</h3>
                 </div>
                 <button onclick="closeEditor()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center">
@@ -168,7 +168,7 @@
             <div id="editor-body" class="flex-1 overflow-y-auto p-4 space-y-4"></div>
             <!-- Footer do editor -->
             <div class="px-4 py-3 border-t border-slate-800 shrink-0 flex flex-wrap items-center gap-2">
-                <button onclick="ed_save()" class="px-3 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold flex items-center gap-1.5">
+                <button onclick="ed_save()" class="px-3 py-2 rounded-lg bg-blue-700 hover:bg-blue-600 text-white text-xs font-bold flex items-center gap-1.5">
                     <i class="fa-solid fa-floppy-disk"></i> Salvar
                 </button>
                 <button onclick="ed_export()" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold flex items-center gap-1.5">
@@ -187,142 +187,101 @@
 
     <script>
         /* ============================================================
-           TREINO PADRÃO — Divisão por região (Seg–Sex) em BI-SET
+           TREINO PADRÃO — Um grupo muscular por dia (Seg–Sex) + aba Cardio
            Modelo de dados:
              workout = { key, tab, day, title, subtitle, coachTip, blocks:[...] }
              block cardio   = { id, type:'cardio', name, targetDuration(seg), tip }
              block exercício= { id, type:'exercise', sets, rest(seg), moves:[{name,tip}] }
-                              -> 1 move = exercício simples; 2+ moves = bi-set/tri-set
+                              -> 1 move = exercício simples; 2+ moves = bi-set
+           IDs fixos: mantêm séries marcadas e o histórico entre recarregamentos.
         ============================================================ */
-        const CARDIO_PADRAO = () => ([
-            { id: genId('card'), type: 'cardio', name: 'Bike Ergométrica', targetDuration: 900, tip: '15 min de bike. Cadência constante (75–85 RPM) para aquecer.' },
-            { id: genId('card'), type: 'cardio', name: 'Esteira', targetDuration: 900, tip: '15 min de esteira. Ritmo moderado, inclinação leve.' },
-            { id: genId('card'), type: 'cardio', name: 'Escada', targetDuration: 900, tip: '15 min na escada (stairmaster) para fechar o bloco de cardio.' }
-        ]);
+        const ex = (id, sets, rest, ...moves) => ({ id, type: 'exercise', sets, rest, moves: moves.map(([name, tip]) => ({ name, tip })) });
 
         const DEFAULT_WORKOUTS = [
             {
-                key: 'PEITO', tab: 'Peito', day: 'Seg',
-                title: 'PEITO — Segunda',
-                subtitle: 'Bi-sets de peito em vários ângulos + finalização de bíceps.',
-                coachTip: 'No bi-set, descanse só DEPOIS do par. O segundo exercício aprofunda a fadiga do mesmo grupo — mantenha a execução limpa mesmo cansado.',
+                key: 'PERNAS', tab: 'Pernas', day: 'Seg',
+                title: 'PERNAS — Segunda',
+                subtitle: 'Quadríceps, posterior, glúteo, adutores/abdutores e panturrilha.',
+                coachTip: 'Em multiarticular pesado (agachamento/afundo), respeite os 90s — aqui a falha é mais cardiovascular/SNC do que muscular.',
                 blocks: [
-                    ...CARDIO_PADRAO(),
-                    { id: genId('ex'), type: 'exercise', sets: 4, rest: 75, moves: [
-                        { name: 'Supino reto c/ halter', tip: 'Desça controlado, escápulas retraídas.' },
-                        { name: 'Crucifixo reto c/ halter', tip: 'Leve flexão de cotovelo, sinta o alongamento no peito.' }
-                    ]},
-                    { id: genId('ex'), type: 'exercise', sets: 3, rest: 60, moves: [
-                        { name: 'Crucifixo sentado Peck Deck', tip: 'Pico de contração no centro, segure 1s.' },
-                        { name: 'Voador Peck Deck', tip: 'Amplitude completa sem bater os pesos.' }
-                    ]},
-                    { id: genId('ex'), type: 'exercise', sets: 3, rest: 60, moves: [
-                        { name: 'Crucifixo polia — porção baixa', tip: 'Puxe de baixo p/ cima mirando o peito superior.' },
-                        { name: 'Crucifixo polia — porção alta (crossover)', tip: 'Cruze levemente as mãos à frente p/ contração máxima.' }
-                    ]},
-                    { id: genId('ex'), type: 'exercise', sets: 3, rest: 60, moves: [
-                        { name: 'Rosca 21 — barra reta (bíceps)', tip: '7 reps inferiores + 7 superiores + 7 completas. Sem balançar.' }
-                    ]}
+                    ex('pe_agach', 4, 90, ['Agachamento livre', 'Amplitude completa, joelhos alinhados aos pés.']),
+                    ex('pe_afundo_ext', 4, 75,
+                        ['Afundo', 'Passo largo, tronco ereto, joelho de trás quase no chão.'],
+                        ['Cadeira extensora', 'Segure 1s no topo, desça controlando.']),
+                    ex('pe_flexora', 3, 60, ['Flexora', 'Evite tirar o quadril do apoio.']),
+                    ex('pe_elev_pelvica', 4, 90, ['Elevação pélvica', 'Pico de contração 1s no topo.']),
+                    ex('pe_abd_adu', 3, 45,
+                        ['Cadeira abdutora', 'Glúteo médio — sem trancos.'],
+                        ['Cadeira adutora', 'Amplitude completa sem compensar com o tronco.']),
+                    ex('pe_panturrilha', 4, 45, ['Panturrilha', 'Pause 1s na máxima extensão.'])
                 ]
             },
             {
-                key: 'COSTAS', tab: 'Costas', day: 'Ter',
-                title: 'COSTAS — Terça',
-                subtitle: 'Largura e espessura de dorsal em bi-set + finalização de tríceps.',
+                key: 'PEITO', tab: 'Peito', day: 'Ter',
+                title: 'PEITO — Terça',
+                subtitle: 'Peitoral em vários ângulos: reto, inclinado e isoladores.',
+                coachTip: 'Escápulas retraídas e "peito estufado" em todos os empurrões — protege o ombro e joga a carga no peitoral.',
+                blocks: [
+                    ex('pt_supino_reto', 4, 90, ['Supino reto máquina', 'Desça controlado, escápulas retraídas.']),
+                    ex('pt_supino_inc', 4, 90, ['Supino inclinado máquina', 'Foco no peitoral superior; não tire as costas do banco.']),
+                    ex('pt_peckdeck', 3, 60, ['Peck Deck peito', 'Pico de contração no centro, segure 1s.']),
+                    ex('pt_crucifixo_polia', 3, 60, ['Crucifixo polia peito', 'Cruze levemente as mãos à frente p/ contração máxima.'])
+                ]
+            },
+            {
+                key: 'COSTAS', tab: 'Costas', day: 'Qua',
+                title: 'COSTAS — Quarta',
+                subtitle: 'Largura (puxadas) e espessura (remadas) de dorsal.',
                 coachTip: 'Puxe com os cotovelos, não com as mãos. Pensar em "levar o cotovelo ao bolso" ativa muito mais a dorsal.',
                 blocks: [
-                    ...CARDIO_PADRAO(),
-                    { id: genId('ex'), type: 'exercise', sets: 4, rest: 75, moves: [
-                        { name: 'Puxada aberta frente', tip: 'Barra ao peito superior, peito estufado.' },
-                        { name: 'Remada baixa triângulo', tip: 'Tronco estável, puxe ao umbigo.' }
-                    ]},
-                    { id: genId('ex'), type: 'exercise', sets: 3, rest: 60, moves: [
-                        { name: 'Remada unilateral halter', tip: 'Apoie no banco, coluna neutra.' },
-                        { name: 'Pullover na polia', tip: 'Braços semi-estendidos, puxe até a coxa.' }
-                    ]},
-                    { id: genId('ex'), type: 'exercise', sets: 3, rest: 75, moves: [
-                        { name: 'Puxada supinada (pegada fechada)', tip: 'Foco na dorsal inferior e bíceps.' },
-                        { name: 'Remada curvada barra', tip: 'Quadril p/ trás, evite arredondar a lombar.' }
-                    ]},
-                    { id: genId('ex'), type: 'exercise', sets: 3, rest: 60, moves: [
-                        { name: 'Tríceps corda', tip: 'Abra a corda no final do movimento.' },
-                        { name: 'Tríceps francês', tip: 'Cotovelos fixos apontados ao teto.' }
-                    ]}
-                ]
-            },
-            {
-                key: 'PERNAS', tab: 'Pernas', day: 'Qua',
-                title: 'PERNAS — Quarta',
-                subtitle: 'Quadríceps, posterior, glúteo, adutores/abdutores e panturrilha.',
-                coachTip: 'Em multiarticular pesado (leg/agachamento), respeite os 90s — aqui a falha é mais cardiovascular/SNC do que muscular.',
-                blocks: [
-                    ...CARDIO_PADRAO(),
-                    { id: genId('ex'), type: 'exercise', sets: 4, rest: 90, moves: [
-                        { name: 'Leg press / Agachamento', tip: 'Amplitude completa, joelhos alinhados aos pés.' },
-                        { name: 'Cadeira extensora', tip: 'Segure 1s no topo, desça controlando.' }
-                    ]},
-                    { id: genId('ex'), type: 'exercise', sets: 4, rest: 75, moves: [
-                        { name: 'Mesa flexora', tip: 'Evite tirar o quadril do apoio.' },
-                        { name: 'Stiff c/ halter', tip: 'Quadril p/ trás, leve flexão de joelho, sinta o posterior.' }
-                    ]},
-                    { id: genId('ex'), type: 'exercise', sets: 3, rest: 45, moves: [
-                        { name: 'Cadeira abdutora', tip: 'Glúteo médio — sem trancos.' },
-                        { name: 'Cadeira adutora', tip: 'Amplitude completa sem compensar com o tronco.' }
-                    ]},
-                    { id: genId('ex'), type: 'exercise', sets: 4, rest: 60, moves: [
-                        { name: 'Elevação pélvica (glúteo)', tip: 'Pico de contração 1s no topo.' },
-                        { name: 'Panturrilha em pé', tip: 'Pause 1s na máxima extensão.' }
-                    ]}
+                    ex('cs_barra', 4, 90, ['Barra', 'Peito em direção à barra, desça até estender os braços.']),
+                    ex('cs_puxada_aberta', 4, 90, ['Puxada aberta costas', 'Barra ao peito superior, peito estufado.']),
+                    ex('cs_remada_baixa', 4, 75, ['Remada baixa costas', 'Tronco estável, puxe ao umbigo.']),
+                    ex('cs_remada_alta', 3, 75, ['Remada alta costas', 'Cotovelos acima da linha das mãos.']),
+                    ex('cs_pullover', 3, 60, ['Pullover', 'Braços semi-estendidos, puxe até a coxa.'])
                 ]
             },
             {
                 key: 'OMBRO', tab: 'Ombro', day: 'Qui',
                 title: 'OMBRO + TRAPÉZIO — Quinta',
-                subtitle: 'Deltoides nos 3 feixes, trapézio e core em bi-set.',
+                subtitle: 'Deltoides nos 3 feixes e trapézio.',
                 coachTip: 'Ombro pede core firme. Não prenda a respiração: expire no esforço para proteger a lombar.',
                 blocks: [
-                    ...CARDIO_PADRAO(),
-                    { id: genId('ex'), type: 'exercise', sets: 4, rest: 75, moves: [
-                        { name: 'Desenvolvimento c/ halter', tip: 'Palmas levemente p/ dentro no início.' },
-                        { name: 'Elevação lateral', tip: 'Suba até a linha dos ombros, sem usar impulso.' }
-                    ]},
-                    { id: genId('ex'), type: 'exercise', sets: 3, rest: 60, moves: [
-                        { name: 'Elevação frontal', tip: 'Abdômen contraído, sem rotação de quadril.' },
-                        { name: 'Crucifixo inverso (posterior de ombro)', tip: 'Cotovelos levemente flexionados, aperte as escápulas.' }
-                    ]},
-                    { id: genId('ex'), type: 'exercise', sets: 3, rest: 60, moves: [
-                        { name: 'Remada alta', tip: 'Cotovelos acima da linha das mãos.' },
-                        { name: 'Encolhimento (trapézio)', tip: 'Suba os ombros em direção às orelhas, segure 1s.' }
-                    ]},
-                    { id: genId('ex'), type: 'exercise', sets: 3, rest: 45, moves: [
-                        { name: 'Prancha', tip: 'Corpo em linha reta, glúteo e abdômen contraídos.' },
-                        { name: 'Elevação de pernas (abdômen)', tip: 'Controle a descida, sem balançar.' }
-                    ]}
+                    ex('om_desenv', 4, 90, ['Desenvolvimento halter ombro', 'Palmas levemente p/ dentro no início.']),
+                    ex('om_elev_lateral', 3, 60, ['Elevação lateral polia', 'Suba até a linha dos ombros, sem impulso.']),
+                    ex('om_elev_frontal', 3, 60, ['Elevação frontal ombro polia', 'Abdômen contraído, sem rotação de quadril.']),
+                    ex('om_unilateral', 3, 60, ['Ombro unilateral', 'Um lado por vez, sem inclinar o tronco.']),
+                    ex('om_trapezio', 3, 60, ['Trapézio (encolhimento)', 'Suba os ombros em direção às orelhas, segure 1s.'])
                 ]
             },
             {
                 key: 'BRACOS', tab: 'Braços', day: 'Sex',
                 title: 'BRAÇOS — Sexta',
-                subtitle: 'Superset antagonista: bíceps + tríceps na mesma sequência.',
-                coachTip: 'Supersets de antagonistas (bíceps/tríceps) aumentam o volume e a congestão do braço mantendo a qualidade da execução.',
+                subtitle: 'Bíceps e tríceps alternados.',
+                coachTip: 'Alternar bíceps e tríceps deixa um descansar enquanto o outro trabalha — mais volume com execução limpa.',
                 blocks: [
-                    ...CARDIO_PADRAO(),
-                    { id: genId('ex'), type: 'exercise', sets: 4, rest: 75, moves: [
-                        { name: 'Rosca direta barra', tip: 'Cotovelos colados ao tronco.' },
-                        { name: 'Tríceps testa', tip: 'Cotovelos fixos, só o antebraço se move.' }
-                    ]},
-                    { id: genId('ex'), type: 'exercise', sets: 3, rest: 60, moves: [
-                        { name: 'Rosca alternada halter', tip: 'Supine o punho ao subir.' },
-                        { name: 'Tríceps corda', tip: 'Abra a corda no fim p/ contração máxima.' }
-                    ]},
-                    { id: genId('ex'), type: 'exercise', sets: 3, rest: 60, moves: [
-                        { name: 'Rosca martelo', tip: 'Pegada neutra — braquial e antebraço.' },
-                        { name: 'Tríceps francês unilateral', tip: 'Alongue bem a cabeça longa atrás da cabeça.' }
-                    ]},
-                    { id: genId('ex'), type: 'exercise', sets: 3, rest: 60, moves: [
-                        { name: 'Rosca 21 — barra', tip: '7 + 7 + 7, sem balançar o corpo.' },
-                        { name: 'Mergulho no banco (tríceps)', tip: 'Desça até ~90° no cotovelo.' }
-                    ]}
+                    ex('br_biceps_maq', 3, 60, ['Bíceps máquina', 'Não use o ombro para iniciar o movimento.']),
+                    ex('br_triceps_maq', 3, 60, ['Tríceps máquina', 'Cotovelos fixos e alinhados.']),
+                    ex('br_rosca', 3, 60, ['Rosca bíceps', 'Cotovelos colados ao tronco, sem balançar.']),
+                    ex('br_triceps_corda', 3, 60, ['Tríceps corda polia', 'Abra a corda no final do movimento.']),
+                    ex('br_martelo', 3, 60, ['Martelo transversal halter', 'Braquial e antebraço — sem girar o punho.']),
+                    ex('br_triceps_cabeca', 3, 60, ['Tríceps polia sobre a cabeça', 'Cotovelos fechados próximos à cabeça.']),
+                    ex('br_rosca21', 3, 60, ['Rosca 21 (bíceps)', '7 inferiores + 7 superiores + 7 completas.']),
+                    ex('br_graviton', 3, 75, ['Flexão graviton tríceps', 'Tronco levemente inclinado à frente.'])
+                ]
+            },
+            {
+                key: 'CARDIO', tab: 'Cardio', day: 'Diário',
+                title: 'CARDIO + ABDOMINAL',
+                subtitle: 'Bike → Esteira → Escada (15 min cada) e bloco de abdominal.',
+                coachTip: 'Faça o cardio em ritmo que permita conversar. O abdominal no fim aproveita o corpo aquecido.',
+                blocks: [
+                    { id: 'cd_bike', type: 'cardio', name: 'Bike Ergométrica', targetDuration: 900, tip: '15 min de bike. Cadência constante (75–85 RPM).' },
+                    { id: 'cd_esteira', type: 'cardio', name: 'Esteira', targetDuration: 900, tip: '15 min de esteira. Ritmo moderado, inclinação leve.' },
+                    { id: 'cd_escada', type: 'cardio', name: 'Escada', targetDuration: 900, tip: '15 min na escada (stairmaster) para fechar o cardio.' },
+                    ex('ab_supra', 3, 45, ['Abdominal supra', 'Tire só as escápulas do chão, sem puxar o pescoço.']),
+                    ex('ab_elev_pernas', 3, 45, ['Elevação de pernas', 'Controle a descida, sem balançar.']),
+                    ex('ab_prancha', 3, 45, ['Prancha', 'Corpo em linha reta; anote os segundos no campo "rep".'])
                 ]
             }
         ];
@@ -333,7 +292,7 @@
         function deepClone(o) { return JSON.parse(JSON.stringify(o)); }
 
         /* ================= ESTADO / STORAGE ================= */
-        const LS_WORKOUTS = 'pro_trainer_workouts_v2';
+        const LS_WORKOUTS = 'pro_trainer_workouts_v3';
         const LS_USERDATA = 'pro_trainer_data_v2';
         const LS_REST     = 'pro_trainer_rest_v2';
         const LS_GLOBAL   = 'pro_trainer_global_v2';
@@ -422,12 +381,12 @@
             if (!btnIcon || !btn) return;
             if (globalRunning) {
                 btnIcon.className = 'fa-solid fa-pause text-xs';
-                btn.classList.remove('bg-emerald-500/20', 'text-emerald-400');
+                btn.classList.remove('bg-blue-500/20', 'text-blue-400');
                 btn.classList.add('bg-amber-500/20', 'text-amber-400');
             } else {
                 btnIcon.className = 'fa-solid fa-play text-xs';
                 btn.classList.remove('bg-amber-500/20', 'text-amber-400');
-                btn.classList.add('bg-emerald-500/20', 'text-emerald-400');
+                btn.classList.add('bg-blue-500/20', 'text-blue-400');
             }
         }
         function updateGlobalDisplay() {
@@ -502,8 +461,8 @@
             if (bId) {
                 const card = document.getElementById('card-' + bId);
                 if (card) {
-                    card.classList.add('ring-2', 'ring-emerald-400');
-                    setTimeout(() => card.classList.remove('ring-2', 'ring-emerald-400'), 3000);
+                    card.classList.add('ring-2', 'ring-blue-400');
+                    setTimeout(() => card.classList.remove('ring-2', 'ring-blue-400'), 3000);
                 }
             }
             stopRestTimer();
@@ -620,7 +579,7 @@
         /* ================= NAVEGAÇÃO / ABAS ================= */
         function renderTabs() {
             const cont = document.getElementById('workout-tabs');
-            cont.style.gridTemplateColumns = `repeat(${Math.min(workouts.length, 5)}, minmax(0, 1fr))`;
+            cont.style.gridTemplateColumns = `repeat(${workouts.length <= 5 ? workouts.length : Math.ceil(workouts.length / 2)}, minmax(0, 1fr))`;
             cont.innerHTML = '';
             workouts.forEach(w => {
                 const btn = document.createElement('button');
@@ -636,16 +595,16 @@
             if (!getWorkout(key)) key = workouts[0] && workouts[0].key;
             currentWorkoutKey = key;
             document.querySelectorAll('.workout-tab').forEach(tab => {
-                tab.classList.remove('bg-emerald-500', 'text-slate-950', 'shadow-lg', 'pulse-glow');
+                tab.classList.remove('bg-blue-700', 'text-white', 'shadow-lg', 'pulse-glow');
                 tab.classList.add('bg-slate-800/50', 'text-slate-400', 'hover:bg-slate-800');
             });
             const activeTab = document.getElementById('tab-' + key);
             if (activeTab) {
                 activeTab.classList.remove('bg-slate-800/50', 'text-slate-400', 'hover:bg-slate-800');
-                activeTab.classList.add('bg-emerald-500', 'text-slate-950', 'shadow-lg', 'pulse-glow');
+                activeTab.classList.add('bg-blue-700', 'text-white', 'shadow-lg', 'pulse-glow');
             }
             const data = getWorkout(key);
-            document.getElementById('workout-title').innerHTML = `<i class="fa-solid fa-dumbbell text-emerald-400"></i> ${data.title}`;
+            document.getElementById('workout-title').innerHTML = `<i class="fa-solid fa-dumbbell text-blue-400"></i> ${data.title}`;
             document.getElementById('workout-subtitle').innerText = data.subtitle || '';
             document.getElementById('coach-tip-text').innerText = `"${data.coachTip || ''}"`;
             renderExercises();
@@ -674,21 +633,21 @@
                         <div class="flex items-start justify-between gap-3">
                             <div class="space-y-1 flex-1">
                                 <div class="flex items-center gap-2 flex-wrap">
-                                    <span class="px-2 py-0.5 rounded-md bg-teal-500/20 text-teal-300 text-[10px] font-bold tracking-wide uppercase">Cardio ${mm} min</span>
+                                    <span class="px-2 py-0.5 rounded-md bg-sky-500/20 text-sky-300 text-[10px] font-bold tracking-wide uppercase">Cardio ${mm} min</span>
                                     <h3 class="font-bold text-white text-sm sm:text-base">${b.name}</h3>
                                 </div>
                                 ${b.tip ? `<p class="text-xs text-slate-400 leading-relaxed">${b.tip}</p>` : ''}
                             </div>
-                            <button onclick="toggleCardioCheck('${b.id}')" class="w-8 h-8 rounded-xl border ${isChecked ? 'bg-emerald-500 border-emerald-400 text-slate-950' : 'border-slate-700 text-slate-600 hover:border-slate-500'} flex items-center justify-center shrink-0 transition">
+                            <button onclick="toggleCardioCheck('${b.id}')" class="w-8 h-8 rounded-xl border ${isChecked ? 'bg-blue-700 border-blue-500 text-white' : 'border-slate-700 text-slate-600 hover:border-slate-500'} flex items-center justify-center shrink-0 transition">
                                 <i class="fa-solid fa-check text-sm font-black"></i>
                             </button>
                         </div>
                         <div class="mt-3 pt-3 border-t border-slate-800/80 flex items-center justify-between bg-slate-950/40 p-3 rounded-xl">
                             <div class="flex items-center gap-2">
-                                <i class="fa-solid fa-stopwatch text-teal-400 text-base"></i>
+                                <i class="fa-solid fa-stopwatch text-sky-400 text-base"></i>
                                 <span id="cardio-display-${b.id}" class="font-mono text-lg font-bold text-white">${String(mm).padStart(2,'0')}:00</span>
                             </div>
-                            <button id="btn-cardio-${b.id}" ${running ? 'disabled' : ''} onclick="startCardioCountdown('${b.id}', ${b.targetDuration})" class="px-3 py-1.5 rounded-lg bg-teal-500/20 hover:bg-teal-500/30 text-teal-300 font-bold text-xs flex items-center gap-1.5 transition ${running ? 'opacity-50' : ''}">
+                            <button id="btn-cardio-${b.id}" ${running ? 'disabled' : ''} onclick="startCardioCountdown('${b.id}', ${b.targetDuration})" class="px-3 py-1.5 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 font-bold text-xs flex items-center gap-1.5 transition ${running ? 'opacity-50' : ''}">
                                 <i class="fa-solid fa-play text-[10px]"></i> Iniciar ${mm} min
                             </button>
                         </div>
@@ -705,7 +664,7 @@
                         moves.forEach((mv, mi) => {
                             const wVal = userData[moveKey(b.id, s, mi, 'w')] || '';
                             const rVal = userData[moveKey(b.id, s, mi, 'r')] || '';
-                            const letter = isBiset ? `<span class="w-4 shrink-0 text-center text-[10px] font-black text-emerald-400">${String.fromCharCode(65 + mi)}</span>` : '';
+                            const letter = isBiset ? `<span class="w-4 shrink-0 text-center text-[10px] font-black text-blue-400">${String.fromCharCode(65 + mi)}</span>` : '';
                             const h = history[histKey(b.id, s, mi)];
                             const histBadge = (h && (h.w || h.r)) ? `<span class="text-[9px] text-amber-400/80 font-semibold whitespace-nowrap" title="Sessão anterior"><i class="fa-solid fa-rotate-left"></i> ${h.w || '–'}kg×${h.r || '–'}</span>` : '';
                             movesHTML += `
@@ -729,7 +688,7 @@
                             <div class="bg-slate-950/50 p-2.5 rounded-xl border border-slate-800/60">
                                 <div class="flex items-center justify-between gap-2 mb-1.5">
                                     <span class="text-xs font-extrabold text-slate-400">SÉRIE ${s + 1}</span>
-                                    <button onclick="toggleSetCheck('${b.id}', ${s})" class="w-7 h-7 rounded-lg border ${isSetChecked ? 'bg-emerald-500 border-emerald-400 text-slate-950' : 'border-slate-700 text-slate-600 hover:border-slate-500'} flex items-center justify-center transition">
+                                    <button onclick="toggleSetCheck('${b.id}', ${s})" class="w-7 h-7 rounded-lg border ${isSetChecked ? 'bg-blue-700 border-blue-500 text-white' : 'border-slate-700 text-slate-600 hover:border-slate-500'} flex items-center justify-center transition">
                                         <i class="fa-solid fa-check text-xs"></i>
                                     </button>
                                 </div>
@@ -746,18 +705,18 @@
                             <div class="flex items-start justify-between gap-2">
                                 <div class="flex-1">
                                     <div class="flex items-center gap-2 flex-wrap">
-                                        <span class="px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-400 text-[10px] font-bold tracking-wide uppercase">${b.sets} Séries</span>
+                                        <span class="px-2 py-0.5 rounded-md bg-blue-500/20 text-blue-400 text-[10px] font-bold tracking-wide uppercase">${b.sets} Séries</span>
                                         ${isBiset ? `<span class="px-2 py-0.5 rounded-md bg-indigo-500/20 text-indigo-300 text-[10px] font-bold tracking-wide uppercase">Bi-set</span>` : ''}
                                     </div>
                                     <h3 class="font-bold text-white text-sm sm:text-base mt-1 leading-snug">${namesLine}</h3>
                                 </div>
-                                <button onclick="startRestTimer(${b.rest}, '${esc(namesLine)}', '${b.id}')" class="shrink-0 px-3 py-2 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 font-bold text-xs flex items-center gap-1.5 transition pulse-glow">
+                                <button onclick="startRestTimer(${b.rest}, '${esc(namesLine)}', '${b.id}')" class="shrink-0 px-3 py-2 rounded-xl bg-blue-500/10 hover:bg-blue-500/20 border border-blue-500/30 text-blue-400 font-bold text-xs flex items-center gap-1.5 transition pulse-glow">
                                     <i class="fa-solid fa-hourglass-start text-xs"></i>
                                     <span>Descanso ${b.rest}s</span>
                                 </button>
                             </div>
                             <div class="space-y-1.5 mt-3">${setsHTML}</div>
-                            ${tipsHTML ? `<div class="mt-2.5 pt-2 border-t border-slate-800/60 text-[11px] text-emerald-400/90 italic space-y-1">${tipsHTML}</div>` : ''}
+                            ${tipsHTML ? `<div class="mt-2.5 pt-2 border-t border-slate-800/60 text-[11px] text-blue-400/90 italic space-y-1">${tipsHTML}</div>` : ''}
                         </div>`;
                 }
                 container.appendChild(card);
@@ -802,14 +761,14 @@
         function renderEditor() {
             const body = document.getElementById('editor-body');
             if (!editorData || !editorData.length) {
-                body.innerHTML = `<p class="text-sm text-slate-400">Nenhum treino. <button onclick="ed_addDay()" class="text-emerald-400 font-bold underline">Adicionar dia</button></p>`;
+                body.innerHTML = `<p class="text-sm text-slate-400">Nenhum treino. <button onclick="ed_addDay()" class="text-blue-400 font-bold underline">Adicionar dia</button></p>`;
                 return;
             }
             if (editorDayIdx >= editorData.length) editorDayIdx = 0;
             const day = editorData[editorDayIdx];
 
             const daySelector = editorData.map((w, i) =>
-                `<button onclick="ed_selectDay(${i})" class="px-2.5 py-1.5 rounded-lg text-xs font-bold ${i === editorDayIdx ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">${w.tab || w.key}</button>`
+                `<button onclick="ed_selectDay(${i})" class="px-2.5 py-1.5 rounded-lg text-xs font-bold ${i === editorDayIdx ? 'bg-blue-700 text-white' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">${w.tab || w.key}</button>`
             ).join('');
 
             let blocksHTML = '';
@@ -818,7 +777,7 @@
                     blocksHTML += `
                         <div class="bg-slate-950/60 border border-slate-800 rounded-xl p-3 space-y-2">
                             <div class="flex items-center justify-between">
-                                <span class="text-[10px] font-bold uppercase tracking-wide text-teal-300">Cardio</span>
+                                <span class="text-[10px] font-bold uppercase tracking-wide text-sky-300">Cardio</span>
                                 <div class="flex items-center gap-1">
                                     <button onclick="ed_moveBlock(${bi},-1)" class="w-6 h-6 rounded bg-slate-800 text-slate-400 hover:text-white text-[11px]"><i class="fa-solid fa-arrow-up"></i></button>
                                     <button onclick="ed_moveBlock(${bi},1)" class="w-6 h-6 rounded bg-slate-800 text-slate-400 hover:text-white text-[11px]"><i class="fa-solid fa-arrow-down"></i></button>
@@ -826,23 +785,23 @@
                                 </div>
                             </div>
                             <div class="flex gap-2">
-                                <input value="${esc(b.name)}" oninput="ed_blockField(${bi},'name',this.value)" placeholder="Nome (ex: Esteira)" class="flex-1 bg-slate-900 border border-slate-800 rounded-lg px-2 py-1.5 text-xs text-white focus:outline-none focus:border-emerald-500">
+                                <input value="${esc(b.name)}" oninput="ed_blockField(${bi},'name',this.value)" placeholder="Nome (ex: Esteira)" class="flex-1 bg-slate-900 border border-slate-800 rounded-lg px-2 py-1.5 text-xs text-white focus:outline-none focus:border-blue-500">
                                 <div class="flex items-center gap-1 bg-slate-900 border border-slate-800 rounded-lg px-2">
                                     <input type="number" value="${Math.round((b.targetDuration||0)/60)}" oninput="ed_cardioMin(${bi},this.value)" class="w-12 bg-transparent text-xs text-center text-white py-1.5 focus:outline-none">
                                     <span class="text-[10px] text-slate-500">min</span>
                                 </div>
                             </div>
-                            <input value="${esc(b.tip||'')}" oninput="ed_blockField(${bi},'tip',this.value)" placeholder="Dica (opcional)" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-2 py-1.5 text-xs text-slate-300 focus:outline-none focus:border-emerald-500">
+                            <input value="${esc(b.tip||'')}" oninput="ed_blockField(${bi},'tip',this.value)" placeholder="Dica (opcional)" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-2 py-1.5 text-xs text-slate-300 focus:outline-none focus:border-blue-500">
                         </div>`;
                 } else {
                     let movesHTML = '';
                     (b.moves || []).forEach((m, mi) => {
                         movesHTML += `
                             <div class="flex gap-1.5 items-start">
-                                <span class="w-4 text-center text-[10px] font-black text-emerald-400 pt-2">${String.fromCharCode(65+mi)}</span>
+                                <span class="w-4 text-center text-[10px] font-black text-blue-400 pt-2">${String.fromCharCode(65+mi)}</span>
                                 <div class="flex-1 space-y-1">
-                                    <input value="${esc(m.name)}" oninput="ed_moveField(${bi},${mi},'name',this.value)" placeholder="Exercício" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-2 py-1.5 text-xs text-white focus:outline-none focus:border-emerald-500">
-                                    <input value="${esc(m.tip||'')}" oninput="ed_moveField(${bi},${mi},'tip',this.value)" placeholder="Dica (opcional)" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-2 py-1.5 text-[11px] text-slate-300 focus:outline-none focus:border-emerald-500">
+                                    <input value="${esc(m.name)}" oninput="ed_moveField(${bi},${mi},'name',this.value)" placeholder="Exercício" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-2 py-1.5 text-xs text-white focus:outline-none focus:border-blue-500">
+                                    <input value="${esc(m.tip||'')}" oninput="ed_moveField(${bi},${mi},'tip',this.value)" placeholder="Dica (opcional)" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-2 py-1.5 text-[11px] text-slate-300 focus:outline-none focus:border-blue-500">
                                 </div>
                                 <button onclick="ed_delMove(${bi},${mi})" class="w-6 h-6 rounded bg-slate-800 text-red-400 hover:bg-red-500/20 text-[11px] mt-1">${(b.moves.length>1)?'<i class=\"fa-solid fa-xmark\"></i>':''}</button>
                             </div>`;
@@ -850,7 +809,7 @@
                     blocksHTML += `
                         <div class="bg-slate-950/60 border border-slate-800 rounded-xl p-3 space-y-2">
                             <div class="flex items-center justify-between">
-                                <span class="text-[10px] font-bold uppercase tracking-wide text-emerald-300">${(b.moves||[]).length>1?'Bi-set':'Exercício'}</span>
+                                <span class="text-[10px] font-bold uppercase tracking-wide text-blue-300">${(b.moves||[]).length>1?'Bi-set':'Exercício'}</span>
                                 <div class="flex items-center gap-1">
                                     <button onclick="ed_moveBlock(${bi},-1)" class="w-6 h-6 rounded bg-slate-800 text-slate-400 hover:text-white text-[11px]"><i class="fa-solid fa-arrow-up"></i></button>
                                     <button onclick="ed_moveBlock(${bi},1)" class="w-6 h-6 rounded bg-slate-800 text-slate-400 hover:text-white text-[11px]"><i class="fa-solid fa-arrow-down"></i></button>
@@ -858,7 +817,7 @@
                                 </div>
                             </div>
                             <div class="space-y-1.5">${movesHTML}</div>
-                            <button onclick="ed_addMove(${bi})" class="text-[11px] text-emerald-400 font-bold hover:underline"><i class="fa-solid fa-plus"></i> Adicionar exercício ao bloco</button>
+                            <button onclick="ed_addMove(${bi})" class="text-[11px] text-blue-400 font-bold hover:underline"><i class="fa-solid fa-plus"></i> Adicionar exercício ao bloco</button>
                             <div class="flex gap-2 pt-1">
                                 <div class="flex items-center gap-1 bg-slate-900 border border-slate-800 rounded-lg px-2">
                                     <span class="text-[10px] text-slate-500">séries</span>
@@ -876,22 +835,22 @@
 
             body.innerHTML = `
                 <div class="flex flex-wrap gap-1.5">${daySelector}
-                    <button onclick="ed_addDay()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-emerald-400 hover:bg-slate-700"><i class="fa-solid fa-plus"></i></button>
+                    <button onclick="ed_addDay()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-blue-400 hover:bg-slate-700"><i class="fa-solid fa-plus"></i></button>
                 </div>
                 <div class="space-y-2 bg-slate-900/40 p-3 rounded-xl border border-slate-800">
                     <div class="flex gap-2">
-                        <input value="${esc(day.tab||'')}" oninput="ed_dayField('tab',this.value)" placeholder="Aba (ex: Peito)" class="w-28 bg-slate-900 border border-slate-800 rounded-lg px-2 py-1.5 text-xs text-white focus:outline-none focus:border-emerald-500">
-                        <input value="${esc(day.day||'')}" oninput="ed_dayField('day',this.value)" placeholder="Dia (Seg)" class="w-20 bg-slate-900 border border-slate-800 rounded-lg px-2 py-1.5 text-xs text-white focus:outline-none focus:border-emerald-500">
+                        <input value="${esc(day.tab||'')}" oninput="ed_dayField('tab',this.value)" placeholder="Aba (ex: Peito)" class="w-28 bg-slate-900 border border-slate-800 rounded-lg px-2 py-1.5 text-xs text-white focus:outline-none focus:border-blue-500">
+                        <input value="${esc(day.day||'')}" oninput="ed_dayField('day',this.value)" placeholder="Dia (Seg)" class="w-20 bg-slate-900 border border-slate-800 rounded-lg px-2 py-1.5 text-xs text-white focus:outline-none focus:border-blue-500">
                         <button onclick="ed_delDay()" class="ml-auto px-2.5 py-1.5 rounded-lg bg-slate-800 text-red-400 hover:bg-red-500/20 text-xs font-bold"><i class="fa-solid fa-trash"></i> Dia</button>
                     </div>
-                    <input value="${esc(day.title||'')}" oninput="ed_dayField('title',this.value)" placeholder="Título" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-2 py-1.5 text-xs text-white focus:outline-none focus:border-emerald-500">
-                    <input value="${esc(day.subtitle||'')}" oninput="ed_dayField('subtitle',this.value)" placeholder="Subtítulo" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-2 py-1.5 text-xs text-slate-300 focus:outline-none focus:border-emerald-500">
-                    <textarea oninput="ed_dayField('coachTip',this.value)" placeholder="Dica do personal" rows="2" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-2 py-1.5 text-xs text-slate-300 focus:outline-none focus:border-emerald-500">${esc(day.coachTip||'')}</textarea>
+                    <input value="${esc(day.title||'')}" oninput="ed_dayField('title',this.value)" placeholder="Título" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-2 py-1.5 text-xs text-white focus:outline-none focus:border-blue-500">
+                    <input value="${esc(day.subtitle||'')}" oninput="ed_dayField('subtitle',this.value)" placeholder="Subtítulo" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-2 py-1.5 text-xs text-slate-300 focus:outline-none focus:border-blue-500">
+                    <textarea oninput="ed_dayField('coachTip',this.value)" placeholder="Dica do personal" rows="2" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-2 py-1.5 text-xs text-slate-300 focus:outline-none focus:border-blue-500">${esc(day.coachTip||'')}</textarea>
                 </div>
                 <div class="space-y-2">${blocksHTML}</div>
                 <div class="flex gap-2">
-                    <button onclick="ed_addBlock('exercise')" class="flex-1 px-3 py-2 rounded-lg bg-emerald-500/15 text-emerald-400 text-xs font-bold hover:bg-emerald-500/25"><i class="fa-solid fa-plus"></i> Exercício / Bi-set</button>
-                    <button onclick="ed_addBlock('cardio')" class="flex-1 px-3 py-2 rounded-lg bg-teal-500/15 text-teal-300 text-xs font-bold hover:bg-teal-500/25"><i class="fa-solid fa-plus"></i> Cardio</button>
+                    <button onclick="ed_addBlock('exercise')" class="flex-1 px-3 py-2 rounded-lg bg-blue-500/15 text-blue-400 text-xs font-bold hover:bg-blue-500/25"><i class="fa-solid fa-plus"></i> Exercício / Bi-set</button>
+                    <button onclick="ed_addBlock('cardio')" class="flex-1 px-3 py-2 rounded-lg bg-sky-500/15 text-sky-300 text-xs font-bold hover:bg-sky-500/25"><i class="fa-solid fa-plus"></i> Cardio</button>
                 </div>`;
         }
 
