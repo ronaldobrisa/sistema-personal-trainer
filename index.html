@@ -150,6 +150,18 @@
         </div>
     </div>
 
+    <!-- MODAL ZOOM DA DEMONSTRAÇÃO -->
+    <div id="media-zoom" class="fixed inset-0 z-[70] hidden">
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="closeMediaZoom()"></div>
+        <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[90%] max-w-sm bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl p-3">
+            <div class="flex items-center justify-between gap-2 mb-2">
+                <h3 id="media-zoom-title" class="text-sm font-extrabold text-white truncate"></h3>
+                <button onclick="closeMediaZoom()" class="w-8 h-8 shrink-0 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div id="media-zoom-body" class="aspect-[5/6] w-full rounded-xl bg-slate-950/70 border border-slate-800 overflow-hidden"></div>
+        </div>
+    </div>
+
     <!-- MODAL EDITOR DE TREINOS -->
     <div id="editor-modal" class="fixed inset-0 z-[60] hidden">
         <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" onclick="closeEditor()"></div>
@@ -187,7 +199,7 @@
 
     <script>
         /* ============================================================
-           TREINO PADRÃO — Um grupo muscular por dia (Seg–Sex) + aba Cardio
+           TREINO PADRÃO — Um grupo muscular por dia (Seg–Sáb) + aba Cardio
            Modelo de dados:
              workout = { key, tab, day, title, subtitle, coachTip, blocks:[...] }
              block cardio   = { id, type:'cardio', name, targetDuration(seg), tip }
@@ -255,18 +267,26 @@
                 ]
             },
             {
-                key: 'BRACOS', tab: 'Braços', day: 'Sex',
-                title: 'BRAÇOS — Sexta',
-                subtitle: 'Bíceps e tríceps alternados.',
-                coachTip: 'Alternar bíceps e tríceps deixa um descansar enquanto o outro trabalha — mais volume com execução limpa.',
+                key: 'BICEPS', tab: 'Bíceps', day: 'Sex',
+                title: 'BÍCEPS — Sexta',
+                subtitle: 'Bíceps e braquial em ângulos diferentes.',
+                coachTip: 'Cotovelo parado é o segredo da rosca: se ele vai para frente, o ombro está roubando o trabalho do bíceps.',
                 blocks: [
                     ex('br_biceps_maq', 3, 60, ['Bíceps máquina', 'Não use o ombro para iniciar o movimento.']),
-                    ex('br_triceps_maq', 3, 60, ['Tríceps máquina', 'Cotovelos fixos e alinhados.']),
                     ex('br_rosca', 3, 60, ['Rosca bíceps', 'Cotovelos colados ao tronco, sem balançar.']),
-                    ex('br_triceps_corda', 3, 60, ['Tríceps corda polia', 'Abra a corda no final do movimento.']),
                     ex('br_martelo', 3, 60, ['Martelo transversal halter', 'Braquial e antebraço — sem girar o punho.']),
+                    ex('br_rosca21', 3, 60, ['Rosca 21 (bíceps)', '7 inferiores + 7 superiores + 7 completas.'])
+                ]
+            },
+            {
+                key: 'TRICEPS', tab: 'Tríceps', day: 'Sáb',
+                title: 'TRÍCEPS — Sábado',
+                subtitle: 'As três cabeças do tríceps: máquina, polia e graviton.',
+                coachTip: 'No tríceps, estenda até o fim e segure 1s: a contração completa é o que dá o volume do braço.',
+                blocks: [
+                    ex('br_triceps_maq', 3, 60, ['Tríceps máquina', 'Cotovelos fixos e alinhados.']),
+                    ex('br_triceps_corda', 3, 60, ['Tríceps corda polia', 'Abra a corda no final do movimento.']),
                     ex('br_triceps_cabeca', 3, 60, ['Tríceps polia sobre a cabeça', 'Cotovelos fechados próximos à cabeça.']),
-                    ex('br_rosca21', 3, 60, ['Rosca 21 (bíceps)', '7 inferiores + 7 superiores + 7 completas.']),
                     ex('br_graviton', 3, 75, ['Flexão graviton tríceps', 'Tronco levemente inclinado à frente.'])
                 ]
             },
@@ -292,7 +312,7 @@
         function deepClone(o) { return JSON.parse(JSON.stringify(o)); }
 
         /* ================= ESTADO / STORAGE ================= */
-        const LS_WORKOUTS = 'pro_trainer_workouts_v3';
+        const LS_WORKOUTS = 'pro_trainer_workouts_v4';
         const LS_USERDATA = 'pro_trainer_data_v2';
         const LS_REST     = 'pro_trainer_rest_v2';
         const LS_GLOBAL   = 'pro_trainer_global_v2';
@@ -631,7 +651,8 @@
                     const running = !!cardioEnd[b.id];
                     card.innerHTML = `
                         <div class="flex items-start justify-between gap-3">
-                            <div class="space-y-1 flex-1">
+                            ${mediaHTML(b)}
+                            <div class="space-y-1 flex-1 min-w-0">
                                 <div class="flex items-center gap-2 flex-wrap">
                                     <span class="px-2 py-0.5 rounded-md bg-sky-500/20 text-sky-300 text-[10px] font-bold tracking-wide uppercase">Cardio ${mm} min</span>
                                     <h3 class="font-bold text-white text-sm sm:text-base">${b.name}</h3>
@@ -700,20 +721,24 @@
                         `<div class="flex items-start gap-1.5"><i class="fa-solid fa-user-check text-[10px] mt-0.5 shrink-0"></i><span>${isBiset ? `<b>${m.name.split(' ')[0]}:</b> ` : ''}${m.tip}</span></div>`
                     ).join('');
 
+                    const mediaCol = `<div class="flex flex-col gap-1.5 shrink-0">${moves.map((m, mi) => mediaHTML(m, isBiset ? String.fromCharCode(65 + mi) : '')).join('')}</div>`;
                     card.innerHTML = `
                         <div class="space-y-2">
-                            <div class="flex items-start justify-between gap-2">
-                                <div class="flex-1">
+                            <div class="flex items-start gap-3">
+                                ${mediaCol}
+                                <div class="flex-1 min-w-0 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
+                                <div class="flex-1 min-w-0">
                                     <div class="flex items-center gap-2 flex-wrap">
                                         <span class="px-2 py-0.5 rounded-md bg-blue-500/20 text-blue-400 text-[10px] font-bold tracking-wide uppercase">${b.sets} Séries</span>
                                         ${isBiset ? `<span class="px-2 py-0.5 rounded-md bg-indigo-500/20 text-indigo-300 text-[10px] font-bold tracking-wide uppercase">Bi-set</span>` : ''}
                                     </div>
                                     <h3 class="font-bold text-white text-sm sm:text-base mt-1 leading-snug">${namesLine}</h3>
                                 </div>
-                                <button onclick="startRestTimer(${b.rest}, '${esc(namesLine)}', '${b.id}')" class="shrink-0 px-3 py-2 rounded-xl bg-blue-500/10 hover:bg-blue-500/20 border border-blue-500/30 text-blue-400 font-bold text-xs flex items-center gap-1.5 transition pulse-glow">
+                                <button onclick="startRestTimer(${b.rest}, '${esc(namesLine)}', '${b.id}')" class="self-start shrink-0 px-3 py-2 rounded-xl bg-blue-500/10 hover:bg-blue-500/20 border border-blue-500/30 text-blue-400 font-bold text-xs flex items-center gap-1.5 transition pulse-glow">
                                     <i class="fa-solid fa-hourglass-start text-xs"></i>
                                     <span>Descanso ${b.rest}s</span>
                                 </button>
+                                </div>
                             </div>
                             <div class="space-y-1.5 mt-3">${setsHTML}</div>
                             ${tipsHTML ? `<div class="mt-2.5 pt-2 border-t border-slate-800/60 text-[11px] text-blue-400/90 italic space-y-1">${tipsHTML}</div>` : ''}
@@ -721,6 +746,7 @@
                 }
                 container.appendChild(card);
             });
+            mountAthletes(container);
         }
 
         function resetCurrentWorkout() {
@@ -792,6 +818,7 @@
                                 </div>
                             </div>
                             <input value="${esc(b.tip||'')}" oninput="ed_blockField(${bi},'tip',this.value)" placeholder="Dica (opcional)" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-2 py-1.5 text-xs text-slate-300 focus:outline-none focus:border-blue-500">
+                            ${ed_mediaFields(b, `ed_blockMedia.bind(null,${bi})`)}
                         </div>`;
                 } else {
                     let movesHTML = '';
@@ -802,6 +829,7 @@
                                 <div class="flex-1 space-y-1">
                                     <input value="${esc(m.name)}" oninput="ed_moveField(${bi},${mi},'name',this.value)" placeholder="Exercício" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-2 py-1.5 text-xs text-white focus:outline-none focus:border-blue-500">
                                     <input value="${esc(m.tip||'')}" oninput="ed_moveField(${bi},${mi},'tip',this.value)" placeholder="Dica (opcional)" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-2 py-1.5 text-[11px] text-slate-300 focus:outline-none focus:border-blue-500">
+                                    ${ed_mediaFields(m, `ed_moveMedia.bind(null,${bi},${mi})`)}
                                 </div>
                                 <button onclick="ed_delMove(${bi},${mi})" class="w-6 h-6 rounded bg-slate-800 text-red-400 hover:bg-red-500/20 text-[11px] mt-1">${(b.moves.length>1)?'<i class=\"fa-solid fa-xmark\"></i>':''}</button>
                             </div>`;
@@ -854,12 +882,27 @@
                 </div>`;
         }
 
+        function ed_mediaFields(item, setter) {
+            const sel = item.anim || '';
+            const auto = ATHLETE_PATTERNS[animFor({ name: item.name })].label;
+            return `
+                <div class="flex flex-col sm:flex-row gap-1.5">
+                    <select onchange="${setter}('anim',this.value)" class="sm:w-44 bg-slate-900 border border-slate-800 rounded-lg px-2 py-1.5 text-[11px] text-slate-300 focus:outline-none focus:border-blue-500">
+                        <option value="" ${sel ? '' : 'selected'}>Animação: automática (${auto})</option>
+                        ${Object.keys(ATHLETE_PATTERNS).map(k => `<option value="${k}" ${sel === k ? 'selected' : ''}>${ATHLETE_PATTERNS[k].label}</option>`).join('')}
+                    </select>
+                    <input value="${esc(item.gif || '')}" oninput="${setter}('gif',this.value)" placeholder="GIF/imagem própria (URL https://, opcional)" class="flex-1 bg-slate-900 border border-slate-800 rounded-lg px-2 py-1.5 text-[11px] text-slate-300 focus:outline-none focus:border-blue-500">
+                </div>`;
+        }
+
         function ed_selectDay(i) { editorDayIdx = i; renderEditor(); }
         function ed_dayField(field, value) { editorData[editorDayIdx][field] = value; }
         function ed_blockField(bi, field, value) {
             if (field === 'sets' || field === 'rest') value = Math.max(0, parseInt(value) || 0);
             editorData[editorDayIdx].blocks[bi][field] = value;
         }
+        function ed_blockMedia(bi, field, value) { editorData[editorDayIdx].blocks[bi][field] = value; }
+        function ed_moveMedia(bi, mi, field, value) { editorData[editorDayIdx].blocks[bi].moves[mi][field] = value; }
         function ed_cardioMin(bi, value) { editorData[editorDayIdx].blocks[bi].targetDuration = Math.max(0, (parseInt(value)||0) * 60); }
         function ed_moveField(bi, mi, field, value) { editorData[editorDayIdx].blocks[bi].moves[mi][field] = value; }
         function ed_addMove(bi) { editorData[editorDayIdx].blocks[bi].moves.push({ name: '', tip: '' }); renderEditor(); }
@@ -950,6 +993,240 @@
             renderEditor();
             alert('Padrão carregado no editor. Clique em Salvar para aplicar.');
         }
+
+        /* ============================================================
+           ATLETA ANIMADO (SVG) — personagem original que demonstra cada exercício
+           Cada padrão tem duas poses (a, b); a animação vai a -> b -> a em loop.
+           Ângulos em graus a partir de "apontando para baixo":
+             vista lateral (side): positivo = para frente (direita);
+             vista frontal (front): positivo = para fora do corpo.
+           Âncora: ponto que fica fixo (pé, mão ou quadril) nas coordenadas 100x120.
+        ============================================================ */
+        const ATHLETE_PATTERNS = {"squat":{"label":"Agachamento","view":"side","anchor":["foot",52,112],"base":{"ua":[-35,-35],"fa":[165,165]},"a":{"t":5},"b":{"t":40,"th":[85,85],"sh":[-25,-25]},"props":[["plate",0]]},"lunge":{"label":"Afundo","view":"side","anchor":["foot",64,112],"base":{"ua":[0,0],"fa":[0,0]},"a":{"th":[10,-15],"sh":[0,-15]},"b":{"th":[85,-10],"sh":[-5,-85]},"props":[["db",2]]},"legext":{"label":"Cadeira extensora","view":"side","anchor":["hip",42,86],"base":{"t":-8,"ua":[15,15],"fa":[70,70],"th":[92,92]},"a":{"sh":[0,0]},"b":{"sh":[85,85]},"props":[["rect",26,88,30,5],["rect",24,58,5,35],["line",40,93,40,112],["roller",0]]},"legcurl":{"label":"Flexora","view":"side","anchor":["hip",42,86],"base":{"t":-8,"ua":[15,15],"fa":[70,70],"th":[92,92]},"a":{"sh":[80,80]},"b":{"sh":[-15,-15]},"props":[["rect",26,88,30,5],["rect",24,58,5,35],["line",40,93,40,112],["roller",0]]},"hipthrust":{"label":"Elevação pélvica","view":"side","anchor":["foot",80,112],"base":{"sh":[0,0]},"a":{"t":-65,"th":[135,135],"ua":[70,70],"fa":[110,110]},"b":{"t":-90,"th":[90,90],"ua":[90,90],"fa":[95,95]},"props":[["rect",16,98,26,6],["line",20,104,20,112],["line",38,104,38,112],["plate",0]]},"abductor":{"label":"Abdutora","view":"front","anchor":["hip",50,86],"base":{"thL":[0.5,0.5],"sh":[0,0],"ua":[12,12],"fa":[-20,-20]},"a":{"th":[10,10]},"b":{"th":[65,65]},"props":[["rect",36,86,28,6],["rect",38,56,24,30]]},"adductor":{"label":"Adutora","view":"front","anchor":["hip",50,86],"base":{"thL":[0.5,0.5],"sh":[0,0],"ua":[12,12],"fa":[-20,-20]},"a":{"th":[65,65]},"b":{"th":[10,10]},"props":[["rect",36,86,28,6],["rect",38,56,24,30]]},"calf":{"label":"Panturrilha","view":"side","anchor":["foot",50,112],"base":{"ua":[0,0],"fa":[0,0]},"a":{"heel":0},"b":{"heel":6},"props":[["db",2]]},"chestpress":{"label":"Supino máquina","view":"side","anchor":["hip",38,86],"base":{"t":-10,"th":[90,90],"sh":[5,5]},"a":{"ua":[-60,-60],"fa":[95,95]},"b":{"ua":[85,85],"fa":[90,90]},"props":[["rect",22,88,30,5],["rect",20,56,5,37],["line",36,93,36,112],["grip",2]]},"inclinepress":{"label":"Supino inclinado","view":"side","anchor":["hip",38,86],"base":{"t":-22,"th":[90,90],"sh":[5,5]},"a":{"ua":[-50,-50],"fa":[125,125]},"b":{"ua":[125,125],"fa":[125,125]},"props":[["rect",22,88,30,5],["line",36,93,36,112],["grip",2]]},"peckdeck":{"label":"Peck Deck","view":"front","anchor":["hip",50,86],"base":{"thL":[0.35,0.35],"th":[20,20],"sh":[0,0],"fa":[180,180]},"a":{"ua":[90,90],"uaL":[1,1]},"b":{"ua":[90,90],"uaL":[0.25,0.25]},"props":[["rect",36,86,28,6],["rect",38,56,24,30]]},"cablefly":{"label":"Crucifixo polia","view":"front","anchor":["foot",0,112],"base":{"th":[8,8],"sh":[0,0]},"a":{"ua":[100,100],"fa":[100,100]},"b":{"ua":[-15,-15],"uaL":[0.6,0.6],"fa":[-60,-60],"faL":[0.8,0.8]},"props":[["cable",94,22,2],["line",94,10,94,112],["line",6,10,6,112]]},"pullup":{"label":"Barra","view":"front","anchor":["hand",0,18],"base":{"th":[5,5],"sh":[-5,-5]},"a":{"ua":[160,160],"fa":[172,172]},"b":{"ua":[100,100],"fa":[165,165]},"props":[["line",18,18,82,18],["line",18,18,18,112],["line",82,18,82,112]]},"pulldown":{"label":"Puxada","view":"front","anchor":["hip",50,88],"base":{"thL":[0.35,0.35],"th":[20,20],"sh":[0,0]},"a":{"ua":[150,150],"fa":[168,168]},"b":{"ua":[95,95],"fa":[172,172]},"props":[["rect",36,88,28,6],["cablebar",50,4],["hbar"]]},"seatedrow":{"label":"Remada baixa","view":"side","anchor":["hip",34,96],"base":{"th":[80,80],"sh":[95,95]},"a":{"t":18,"ua":[80,80],"fa":[85,85]},"b":{"t":-5,"ua":[-35,-35],"fa":[85,85]},"props":[["rect",18,98,30,5],["rect",72,84,4,24],["cable",96,92,0],["line",96,70,96,112],["grip",0]]},"uprightrow":{"label":"Remada alta","view":"front","anchor":["foot",0,112],"base":{"th":[6,6],"sh":[0,0]},"a":{"ua":[5,5],"fa":[-15,-15]},"b":{"ua":[110,110],"fa":[-70,-70]},"props":[["hbar"]]},"pullover":{"label":"Pullover","view":"side","anchor":["foot",42,112],"base":{"t":25,"th":[12,12],"sh":[-8,-8]},"a":{"ua":[150,150],"fa":[150,150]},"b":{"ua":[10,10],"fa":[10,10]},"props":[["cable",94,14,0],["line",94,6,94,112],["grip",0]]},"shoulderpress":{"label":"Desenvolvimento","view":"front","anchor":["hip",50,88],"base":{"thL":[0.35,0.35],"th":[20,20],"sh":[0,0]},"a":{"ua":[95,95],"fa":[175,175]},"b":{"ua":[160,160],"fa":[172,172]},"props":[["rect",36,88,28,6],["rect",38,58,24,30],["db",2]]},"lateralraise":{"label":"Elevação lateral","view":"front","anchor":["foot",0,112],"base":{"th":[6,6],"sh":[0,0]},"a":{"ua":[8,8],"fa":[8,8]},"b":{"ua":[88,88],"fa":[92,92]},"props":[["cable",30,110,2],["grip",2]]},"frontraise":{"label":"Elevação frontal","view":"side","anchor":["foot",48,112],"base":{},"a":{"ua":[3,3],"fa":[3,3]},"b":{"ua":[90,90],"fa":[90,90]},"props":[["cable",62,110,0],["grip",0]]},"onearmraise":{"label":"Ombro unilateral","view":"front","anchor":["foot",0,112],"base":{"th":[6,6],"sh":[0,0],"ua":[8,25],"fa":[8,-70]},"a":{"ua":[8,25]},"b":{"ua":[88,25],"fa":[92,-70]},"props":[["db",0]]},"shrug":{"label":"Trapézio","view":"front","anchor":["foot",0,112],"base":{"th":[6,6],"sh":[0,0],"ua":[4,4],"fa":[0,0]},"a":{"sl":0},"b":{"sl":4},"props":[["db",2]]},"curl":{"label":"Rosca","view":"side","anchor":["foot",50,112],"base":{},"a":{"ua":[0,0],"fa":[0,0]},"b":{"ua":[10,10],"fa":[150,150]},"props":[["db",2]]},"hammer":{"label":"Martelo transversal","view":"front","anchor":["foot",0,112],"base":{"th":[6,6],"sh":[0,0],"ua":[3,3]},"a":{"fa":[0,0]},"b":{"fa":[-140,0]},"props":[["db",2]]},"machinecurl":{"label":"Bíceps máquina","view":"side","anchor":["hip",38,88],"base":{"t":-5,"th":[90,90],"sh":[5,5],"ua":[55,55]},"a":{"fa":[55,55]},"b":{"fa":[170,170]},"props":[["rect",22,90,30,5],["line",36,95,36,112],["pad",0],["grip",0]]},"tricepsmachine":{"label":"Tríceps máquina","view":"side","anchor":["hip",38,88],"base":{"t":-5,"th":[90,90],"sh":[5,5],"ua":[55,55]},"a":{"fa":[165,165]},"b":{"fa":[55,55]},"props":[["rect",22,90,30,5],["line",36,95,36,112],["pad",0],["grip",0]]},"pushdown":{"label":"Tríceps corda","view":"side","anchor":["foot",46,112],"base":{"t":10,"ua":[-8,-8]},"a":{"fa":[120,120]},"b":{"fa":[5,5]},"props":[["cable",76,8,0],["line",80,4,80,112],["grip",0]]},"overhead":{"label":"Tríceps sobre a cabeça","view":"side","anchor":["foot",56,112],"base":{"t":22,"th":[18,-15],"sh":[0,-15],"ua":[165,165]},"a":{"fa":[-20,-20]},"b":{"fa":[160,160]},"props":[["cable",6,30,0],["line",4,10,4,112],["grip",0]]},"dips":{"label":"Paralelas / graviton","view":"side","anchor":["hand",50,70],"base":{"th":[15,15],"sh":[-95,-95]},"a":{"t":8,"ua":[0,0],"fa":[0,0]},"b":{"t":25,"ua":[-75,-75],"fa":[5,5]},"props":[["line",36,70,66,70],["line",62,70,62,112]]},"crunch":{"label":"Abdominal","view":"side","anchor":["hip",55,106],"base":{"th":[150,150],"sh":[25,25]},"a":{"t":-92,"ua":[100,100],"fa":[95,95]},"b":{"t":-55,"ua":[70,70],"fa":[80,80]},"props":[["rect",12,110,76,2]]},"legraise":{"label":"Elevação de pernas","view":"side","anchor":["hip",55,106],"base":{"t":-90,"ua":[90,90],"fa":[90,90]},"a":{"th":[88,88],"sh":[88,88]},"b":{"th":[172,172],"sh":[176,176]},"props":[["rect",12,110,76,2]]},"plank":{"label":"Prancha","view":"side","anchor":["hand",76,108],"base":{"ua":[0,0],"fa":[90,90]},"a":{"t":76,"th":[-76,-76],"sh":[-76,-76]},"b":{"t":79,"th":[-74,-74],"sh":[-76,-76]},"props":[["rect",12,110,76,2]]},"bike":{"label":"Bike","view":"side","anchor":["hip",42,76],"base":{"t":28,"ua":[65,65],"fa":[85,85]},"a":{"th":[45,85],"sh":[-10,25]},"b":{"th":[85,45],"sh":[25,-10]},"props":[["rect",34,78,14,3],["line",42,81,54,100],["line",54,100,70,66],["line",66,66,74,66],["line",54,100,54,108],["ring",42,100,9],["ring",80,100,9]],"dur":1.1},"treadmill":{"label":"Esteira","view":"side","anchor":["hip",50,74],"base":{"t":8},"a":{"th":[30,-20],"sh":[-20,-40],"ua":[-30,30],"fa":[60,110]},"b":{"th":[-20,30],"sh":[-40,-20],"ua":[30,-30],"fa":[110,60]},"props":[["rect",14,108,72,4],["line",80,108,86,60],["line",80,62,90,58]],"dur":1.1},"stairs":{"label":"Escada","view":"side","anchor":["hip",48,66],"base":{"t":10,"ua":[20,20],"fa":[70,70]},"a":{"th":[70,0],"sh":[-5,0]},"b":{"th":[0,70],"sh":[0,-5]},"props":[["rect",40,104,40,8],["rect",56,96,24,8],["rect",72,88,8,8],["line",76,88,76,50]],"dur":1.1},"idle":{"label":"Genérico","view":"front","anchor":["foot",0,112],"base":{"th":[6,6],"sh":[0,0],"ua":[8,8],"fa":[5,5]},"a":{"sl":0},"b":{"sl":1.5},"props":[],"dur":3.2}};
+
+        // Nome do exercício -> padrão de movimento (a 1ª regra que casar vence).
+        const ANIM_RULES = [
+            [/agach/i, 'squat'], [/afundo|passada/i, 'lunge'], [/extensora/i, 'legext'], [/flexora/i, 'legcurl'],
+            [/p[ée]lvica/i, 'hipthrust'], [/abdutora/i, 'abductor'], [/adutora/i, 'adductor'], [/panturrilha|g[êe]meos/i, 'calf'],
+            [/supino.*inclin/i, 'inclinepress'], [/supino/i, 'chestpress'], [/peck|voador/i, 'peckdeck'], [/crucifixo|crossover/i, 'cablefly'],
+            [/^barra( fixa)?$/i, 'pullup'], [/puxada/i, 'pulldown'], [/remada alta/i, 'uprightrow'], [/remada/i, 'seatedrow'],
+            [/pull ?over/i, 'pullover'], [/desenvolv/i, 'shoulderpress'], [/\blateral/i, 'lateralraise'], [/frontal/i, 'frontraise'],
+            [/unilateral/i, 'onearmraise'], [/trap[ée]zio|encolh/i, 'shrug'], [/martelo/i, 'hammer'], [/b[íi]ceps m[áa]q/i, 'machinecurl'],
+            [/rosca|b[íi]ceps|\b21\b/i, 'curl'], [/tr[íi]ceps m[áa]q/i, 'tricepsmachine'], [/cabe[çc]a|franc[êe]s/i, 'overhead'],
+            [/graviton|mergulho|paralela|flex[ãa]o/i, 'dips'], [/tr[íi]ceps|corda/i, 'pushdown'],
+            [/eleva[çc][ãa]o de pernas/i, 'legraise'], [/prancha/i, 'plank'], [/abdominal|supra|crunch/i, 'crunch'],
+            [/bike|bicicleta/i, 'bike'], [/esteira|corrida/i, 'treadmill'], [/escada|stair/i, 'stairs']
+        ];
+        function animFor(item) {
+            if (item && item.anim && ATHLETE_PATTERNS[item.anim]) return item.anim;
+            const name = (item && item.name) || '';
+            const rule = ANIM_RULES.find(([re]) => re.test(name));
+            return rule ? rule[1] : 'idle';
+        }
+
+        const ATH_C = { shirt: '#2563eb', pants: '#172554', pantsFar: '#0b1230', skin: '#f2c6a0', skinFar: '#d6a47c',
+                        hair: '#111827', band: '#ef4444', shoe: '#e5e7eb', prop: '#475569', metal: '#94a3b8', cable: '#94a3b8', floor: '#334155' };
+        const ATH_DEF = { t: 0, ht: 0, sl: 0, heel: 0, ua: [5, 5], fa: [5, 5], th: [0, 0], sh: [0, 0], uaL: [1, 1], faL: [1, 1], thL: [1, 1], shL: [1, 1] };
+        const HAIR_SIDE = [[5.5,-3],[4.5,-7],[0.5,-9],[-2,-13.5],[-3.5,-8.5],[-8.5,-11.5],[-7,-6.5],[-12.5,-6],[-7.5,-2.5],[-11,1],[-6.5,2],[-6.8,4.5],[-3,0.5],[1,-3.2]];
+        const HAIR_FRONT = [[-6.8,-1],[-9,-6.5],[-5.5,-8.5],[-7,-14],[-2.2,-10],[0,-15],[2.2,-10],[7,-14],[5.5,-8.5],[9,-6.5],[6.8,-1],[4.5,-4.2],[0,-5.2],[-4.5,-4.2]];
+        const dS = a => Math.sin(a * Math.PI / 180), dC = a => Math.cos(a * Math.PI / 180);
+        const rotP = ([x, y], a) => [x * dC(a) - y * dS(a), x * dS(a) + y * dC(a)];
+
+        function athletePoseAt(p, u) {
+            const A = Object.assign({}, ATH_DEF, p.base || {}, p.a), B = Object.assign({}, ATH_DEF, p.base || {}, p.b), o = {};
+            for (const k in A) o[k] = Array.isArray(A[k]) ? A[k].map((v, i) => v + (B[k][i] - v) * u) : A[k] + (B[k] - A[k]) * u;
+            return o;
+        }
+
+        function athleteSkeleton(p, q) {
+            const front = p.view === 'front', j = {};
+            for (const i of [0, 1]) {
+                const s = front ? (i === 0 ? 1 : -1) : 1;
+                const S = front ? [9 * s, -24 - q.sl] : [24 * dS(q.t), -24 * dC(q.t) - q.sl];
+                const P = front ? [5 * s, 0] : [0, 0];
+                const E = [S[0] + s * 14 * q.uaL[i] * dS(q.ua[i]), S[1] + 14 * q.uaL[i] * dC(q.ua[i])];
+                const H = [E[0] + s * 13 * q.faL[i] * dS(q.fa[i]), E[1] + 13 * q.faL[i] * dC(q.fa[i])];
+                const K = [P[0] + s * 19 * q.thL[i] * dS(q.th[i]), P[1] + 19 * q.thL[i] * dC(q.th[i])];
+                const F = [K[0] + s * 19 * q.shL[i] * dS(q.sh[i]), K[1] + 19 * q.shL[i] * dC(q.sh[i])];
+                Object.assign(j, { ['S' + i]: S, ['E' + i]: E, ['H' + i]: H, ['P' + i]: P, ['K' + i]: K, ['F' + i]: F });
+            }
+            j.hip = [0, 0];
+            if (front) { j.S = [0, -24]; j.head = [0, -34]; }
+            else { j.S = [24 * dS(q.t), -24 * dC(q.t)]; j.head = [j.S[0] + 9 * dS(q.t + q.ht), j.S[1] - 9 * dC(q.t + q.ht)]; }
+            const [kind, ax, ay] = p.anchor;
+            const ref = kind === 'foot' ? j.F0 : kind === 'hand' ? j.H0 : [0, 0];
+            const ty = ay - (kind === 'foot' ? q.heel : 0);
+            const off = front ? [50, ty - ref[1]] : [ax - ref[0], ty - ref[1]];
+            for (const k in j) j[k] = [j[k][0] + off[0], j[k][1] + off[1]];
+            return j;
+        }
+
+        // Lista de primitivas na ordem de desenho. A quantidade é fixa por padrão,
+        // então os elementos SVG são criados uma vez e só têm atributos atualizados.
+        function athletePrims(p, q) {
+            const j = athleteSkeleton(p, q), front = p.view === 'front', out = [];
+            const path = (pts, c, w) => out.push(['path', pts, c, w]);
+            const circ = (x, y, r, c) => out.push(['circle', [x, y, r], c]);
+            const props = p.props || [];
+            const sidesOf = v => v === 2 ? [0, 1] : [v];
+            path([[4, 112], [96, 112]], ATH_C.floor, 1);
+            props.forEach(pr => {
+                if (pr[0] === 'rect') out.push(['rect', pr.slice(1, 5), ATH_C.prop]);
+                else if (pr[0] === 'line') path([[pr[1], pr[2]], [pr[3], pr[4]]], ATH_C.prop, 2);
+                else if (pr[0] === 'ring') out.push(['ring', pr.slice(1, 4), ATH_C.prop]);
+                else if (pr[0] === 'cable') sidesOf(pr[3]).forEach(i => path([[i === 1 && front ? 100 - pr[1] : pr[1], pr[2]], j['H' + i]], ATH_C.cable, 0.8));
+                else if (pr[0] === 'cablebar') path([[pr[1], pr[2]], [(j.H0[0] + j.H1[0]) / 2, (j.H0[1] + j.H1[1]) / 2]], ATH_C.cable, 0.8);
+            });
+            const leg = (i, far) => {
+                path([j['P' + i], j['K' + i], j['F' + i]], far ? ATH_C.pantsFar : ATH_C.pants, 7);
+                const f = j['F' + i];
+                if (front) circ(f[0] + (i === 0 ? 1.5 : -1.5), f[1] + 1, 3, ATH_C.shoe);
+                else {
+                    const d = rotP([dC(q.sh[i]), -dS(q.sh[i])], q.heel * 3);
+                    path([[f[0] - d[0] * 1.5, f[1] - d[1] * 1.5], [f[0] + d[0] * 5, f[1] + d[1] * 5]], ATH_C.shoe, 4);
+                }
+            };
+            const arm = (i, far) => {
+                const s = j['S' + i], e = j['E' + i];
+                path([s, e, j['H' + i]], far ? ATH_C.skinFar : ATH_C.skin, 5);
+                path([s, [s[0] + (e[0] - s[0]) * 0.35, s[1] + (e[1] - s[1]) * 0.35]], ATH_C.shirt, 6.5);
+            };
+            const hd = j.head;
+            if (!front) {
+                const a = q.t + q.ht, at = pt => { const r = rotP(pt, a); return [hd[0] + r[0], hd[1] + r[1]]; };
+                leg(1, true); arm(1, true);
+                path([j.hip, j.S0], ATH_C.shirt, 11);
+                circ(j.hip[0], j.hip[1], 5.5, ATH_C.pants);
+                path([j.S, hd], ATH_C.skin, 4);
+                circ(hd[0], hd[1], 6.5, ATH_C.skin);
+                out.push(['poly', HAIR_SIDE.map(at), ATH_C.hair]);
+                const b1 = at([-6.3, -2.6]);
+                path([b1, at([6, -3.4])], ATH_C.band, 1.8);
+                path([b1, at([-11, 0.5])], ATH_C.band, 1.2);
+                const ey = at([3.6, -0.4]); circ(ey[0], ey[1], 0.9, ATH_C.hair);
+                leg(0, false); arm(0, false);
+            } else {
+                leg(0, false); leg(1, false);
+                const hp = j.hip, s0 = j.S0, s1 = j.S1;
+                out.push(['poly', [[s1[0] - 1.5, s1[1] - 1], [s0[0] + 1.5, s0[1] - 1], [hp[0] + 7, hp[1] - 2], [hp[0] - 7, hp[1] - 2]], ATH_C.shirt]);
+                out.push(['poly', [[hp[0] - 7.5, hp[1] - 3], [hp[0] + 7.5, hp[1] - 3], [hp[0] + 7.5, hp[1] + 4], [hp[0] - 7.5, hp[1] + 4]], ATH_C.pants]);
+                path([j.S, hd], ATH_C.skin, 4);
+                circ(hd[0], hd[1], 6.5, ATH_C.skin);
+                out.push(['poly', HAIR_FRONT.map(([x, y]) => [hd[0] + x, hd[1] + y]), ATH_C.hair]);
+                path([[hd[0] - 6.6, hd[1] - 3], [hd[0] + 6.6, hd[1] - 3]], ATH_C.band, 1.8);
+                circ(hd[0] - 2.4, hd[1] - 0.3, 0.9, ATH_C.hair); circ(hd[0] + 2.4, hd[1] - 0.3, 0.9, ATH_C.hair);
+                arm(0, false); arm(1, false);
+            }
+            props.forEach(pr => {
+                const k = pr[0];
+                if (k === 'db') sidesOf(pr[1]).forEach(i => {
+                    const h = j['H' + i];
+                    if (front) path([[h[0], h[1] - 4], [h[0], h[1] + 4]], ATH_C.metal, 3.2); else circ(h[0], h[1], 3.2, ATH_C.metal);
+                });
+                else if (k === 'grip') sidesOf(pr[1]).forEach(i => circ(j['H' + i][0], j['H' + i][1], 1.8, ATH_C.metal));
+                else if (k === 'plate') circ(j.H0[0], j.H0[1], 5, ATH_C.metal);
+                else if (k === 'roller') circ(j.F0[0], j.F0[1], 3.4, ATH_C.metal);
+                else if (k === 'pad') circ((j.E0[0] + j.S0[0]) / 2 + 1, (j.E0[1] + j.S0[1]) / 2 + 4, 3.5, ATH_C.prop);
+                else if (k === 'hbar') {
+                    const a = j.H0, b = j.H1, n = Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, d = [(a[0] - b[0]) / n * 7, (a[1] - b[1]) / n * 7];
+                    path([[b[0] - d[0], b[1] - d[1]], [a[0] + d[0], a[1] + d[1]]], ATH_C.metal, 2);
+                }
+            });
+            return out;
+        }
+
+        const SVGNS = 'http://www.w3.org/2000/svg';
+        const f1 = v => Math.round(v * 10) / 10;
+        function athleteDraw(fig, u) {
+            const prims = athletePrims(fig.p, athletePoseAt(fig.p, u));
+            if (!fig.els) {
+                fig.els = prims.map(([kind]) => {
+                    const el = document.createElementNS(SVGNS, kind === 'poly' ? 'polygon' : kind === 'ring' ? 'circle' : kind);
+                    if (kind === 'path') { el.setAttribute('fill', 'none'); el.setAttribute('stroke-linecap', 'round'); el.setAttribute('stroke-linejoin', 'round'); }
+                    if (kind === 'ring') { el.setAttribute('fill', 'none'); el.setAttribute('stroke-width', '2'); }
+                    if (kind === 'rect') el.setAttribute('rx', '1');
+                    fig.svg.appendChild(el);
+                    return el;
+                });
+            }
+            prims.forEach(([kind, g, c, w], i) => {
+                const el = fig.els[i];
+                if (kind === 'path') { el.setAttribute('d', 'M' + g.map(([x, y]) => f1(x) + ' ' + f1(y)).join('L')); el.setAttribute('stroke', c); el.setAttribute('stroke-width', w); }
+                else if (kind === 'circle' || kind === 'ring') { el.setAttribute('cx', f1(g[0])); el.setAttribute('cy', f1(g[1])); el.setAttribute('r', g[2]); el.setAttribute(kind === 'ring' ? 'stroke' : 'fill', c); }
+                else if (kind === 'rect') { el.setAttribute('x', g[0]); el.setAttribute('y', g[1]); el.setAttribute('width', g[2]); el.setAttribute('height', g[3]); el.setAttribute('fill', c); }
+                else if (kind === 'poly') { el.setAttribute('points', g.map(([x, y]) => f1(x) + ',' + f1(y)).join(' ')); el.setAttribute('fill', c); }
+            });
+        }
+
+        // Registro de figuras + um único laço de animação (~30 fps, só as visíveis).
+        const athleteFigs = new Set();
+        const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const athleteObserver = 'IntersectionObserver' in window
+            ? new IntersectionObserver(entries => entries.forEach(e => { if (e.target._fig) e.target._fig.visible = e.isIntersecting; }), { rootMargin: '80px' })
+            : null;
+        function mountAthletes(root) {
+            athleteFigs.forEach(f => { if (!f.svg.isConnected) { if (athleteObserver) athleteObserver.unobserve(f.svg); athleteFigs.delete(f); } });
+            (root || document).querySelectorAll('svg[data-anim]:not([data-mounted])').forEach(svg => {
+                const p = ATHLETE_PATTERNS[svg.dataset.anim] || ATHLETE_PATTERNS.idle;
+                const fig = { svg, p, els: null, visible: !athleteObserver, offset: Math.random() * 400 };
+                svg.dataset.mounted = '1';
+                svg._fig = fig;
+                athleteDraw(fig, reduceMotion ? 0.6 : 0);
+                if (!reduceMotion) { athleteFigs.add(fig); if (athleteObserver) athleteObserver.observe(svg); }
+            });
+        }
+        let athleteLast = 0;
+        function athleteLoop(ts) {
+            if (ts - athleteLast > 33) {
+                athleteLast = ts;
+                athleteFigs.forEach(f => {
+                    if (!f.visible) return;
+                    const dur = (f.p.dur || 2.4) * 1000;
+                    const u = 0.5 - 0.5 * Math.cos(2 * Math.PI * (((ts + f.offset) % dur) / dur));
+                    athleteDraw(f, u);
+                });
+            }
+            requestAnimationFrame(athleteLoop);
+        }
+        requestAnimationFrame(athleteLoop);
+
+        // HTML da mídia de um exercício: GIF próprio (se houver URL válida) ou o atleta animado.
+        function safeMediaUrl(u) { u = String(u || '').trim(); return /^(https?:\/\/|data:image\/)/i.test(u) ? u : ''; }
+        function athleteSvgHTML(key, cls) {
+            return `<svg data-anim="${key}" viewBox="0 0 100 120" class="${cls || 'w-full h-full'}" role="img" aria-label="${esc((ATHLETE_PATTERNS[key] || {}).label || '')}"></svg>`;
+        }
+        function mediaHTML(item, letter) {
+            const key = animFor(item), gif = safeMediaUrl(item && item.gif);
+            const inner = gif
+                ? `<img src="${esc(gif)}" alt="${esc(item.name)}" loading="lazy" class="w-full h-full object-contain" onerror="mediaFail(this,'${key}')">`
+                : athleteSvgHTML(key);
+            const badge = letter ? `<span class="absolute top-1 left-1 w-4 h-4 rounded bg-blue-700 text-white text-[9px] font-black flex items-center justify-center">${letter}</span>` : '';
+            return `<button type="button" onclick="openMediaZoom(this)" data-gif="${esc(gif)}" data-anim="${key}" data-name="${esc(item && item.name)}" title="Ampliar demonstração"
+                        class="media-box relative shrink-0 w-[76px] h-[92px] sm:w-[112px] sm:h-[134px] rounded-xl bg-slate-950/70 border border-slate-800 overflow-hidden hover:border-blue-500/60 transition">
+                        ${inner}${badge}</button>`;
+        }
+        function mediaFail(img, key) {
+            const box = img.parentNode;
+            img.outerHTML = athleteSvgHTML(key);
+            if (box) { box.dataset.gif = ''; mountAthletes(box); }
+        }
+        function openMediaZoom(btn) {
+            const modal = document.getElementById('media-zoom');
+            const body = document.getElementById('media-zoom-body');
+            document.getElementById('media-zoom-title').innerText = btn.dataset.name || '';
+            const gif = safeMediaUrl(btn.dataset.gif);
+            body.innerHTML = gif
+                ? `<img src="${esc(gif)}" alt="" class="w-full h-full object-contain" onerror="mediaFail(this,'${btn.dataset.anim}')">`
+                : athleteSvgHTML(btn.dataset.anim);
+            modal.classList.remove('hidden');
+            mountAthletes(body);
+        }
+        function closeMediaZoom() {
+            document.getElementById('media-zoom').classList.add('hidden');
+            document.getElementById('media-zoom-body').innerHTML = '';
+            mountAthletes();
+        }
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMediaZoom(); });
 
         /* ================= INICIALIZAÇÃO ================= */
         window.onload = function () {
